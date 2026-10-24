@@ -1,10 +1,10 @@
 # Active context
 
-- **Milestone:** M0 — IN_PROGRESS; foundation implemented, verification/push checkpoint pending.
-- **Task / owner:** Shared foundation and integration; finish clean-checkout verification and commit/push only. Do not start M1.
+- **Milestone:** M0 — IN_PROGRESS; foundation and clean-checkout verification complete, corrective commit/push checkpoint pending.
+- **Task / owner:** Shared foundation and integration; commit the verified dependency-lock correction and push it. Do not start M1.
 - **Sources:** `backend/app/main.py`, `backend/app/api/feed.py`, `backend/app/services/feed.py`, `frontend/src/App.tsx`.
 - **Contracts:** `backend/app/models/contracts.py` is canonical; export with `scripts/export_contracts.py`, then `npm --prefix frontend run types:generate`. Semantics: `docs/api.md`.
-- **Verified checkpoint:** 37 backend tests, frontend build, contract drift checks and browser/proxy smoke passed locally. Clean-checkout and push verification are pending.
+- **Verified checkpoint:** From an isolated clean checkout on Python 3.12 and Node 24: pinned installs, 37 backend tests, 17 contract drift checks, generated TypeScript check, frontend build, backend smoke, and Vite proxy smoke passed. `annotated-types` was corrected from unavailable 0.8.0 to 0.7.0.
 - **Scope:** Health and seeded feed only; future routes have design contracts and are absent at runtime. All fixtures are manual, not model output. No credentials required.
-- **Blockers:** None for local implementation; remote push still to verify. GitHub connector cannot see this repo; authenticated Git/gh can.
-- **Next action:** Finish M0 verification and push. After M0 sign-off, the next assigned task is M1 responsive feed and reader, starting with `context/frontend.md`.
+- **Blockers:** This environment cannot authenticate to the private GitHub remote; `git ls-remote` fails for lack of credentials and `gh` is not installed.
+- **Next action:** Commit and push the verified M0 correction from an authenticated environment. After M0 sign-off, the next assigned task is M1 responsive feed and reader, starting with `context/frontend.md`.

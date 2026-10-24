@@ -1,6 +1,6 @@
 # Verified handoff
 
-M0 is being verified. No commit exists yet; do not interpret this draft as completion.
+M0 remains `IN_PROGRESS`: the implementation and clean-checkout verification pass, but the corrective dependency-lock commit must still be pushed from an environment authenticated to the private GitHub repository.
 
 ## Completed implementation
 
@@ -8,7 +8,7 @@ M0 is being verified. No commit exists yet; do not interpret this draft as compl
 - FastAPI health/readiness and seeded feed with deterministic sort, pagination, topic filter, bounded inputs, JSON request logging, error envelopes, and explicit local CORS.
 - Pydantic source of truth, generated JSON schemas/OpenAPI, generated TypeScript. Graph/source integrity, MCQ answer bounds, and job lifecycle validation.
 - Manual source-backed fixtures, workstream context, complete specification, roadmap, local setup, and future architecture/deployment notes.
-- New files across `frontend/`, `backend/`, `contracts/`, `fixtures/`, `scripts/`, `docs/`, `context/`, root documentation, and `.github/workflows/`.
+- Corrected the unavailable `annotated-types==0.8.0` pin to the installable `0.7.0` release.
 
 ## Commands
 
@@ -21,18 +21,26 @@ npm --prefix frontend run types:check
 npm --prefix frontend run build
 ```
 
-## Results so far
+## Verification results
 
-- 37 backend tests passed locally.
-- Frontend TypeScript/Vite production build passed; generated TypeScript and all 17 JSON contract files match canonical models.
-- Both servers started on loopback ports 8000/5173. Browser verified Latest and Timeless data loaded through Vite proxy, with correct sources and fixture disclosures.
-- Clean-checkout, commit, and push verification are pending the final checkpoint.
-- Runtime: macOS arm64, Python 3.14.7, Node 26.3.0, npm 11.16.0. Node 24 LTS is recommended; Python >=3.12. Direct and transitive dependencies are pinned.
+- Isolated clean checkout: Python 3.12, Node 24.22.1, npm 11.19.1.
+- Pinned Python and npm installs succeeded; npm reported 0 vulnerabilities.
+- 37 backend tests passed with one known Starlette/httpx TestClient deprecation warning.
+- All 17 JSON contracts and generated TypeScript match the canonical Pydantic models.
+- TypeScript/Vite production build passed.
+- FastAPI health/feed and Vite-to-FastAPI proxy smoke tests passed on loopback ports 8000/5173.
+- Baseline foundation commit: `de20f5b`. Corrective verification commit: pending this handoff update.
+- Remote publication blocker: private GitHub authentication is unavailable here (`git ls-remote` cannot read credentials; `gh` is not installed). The locally cached `origin/main` and `HEAD` both point to `de20f5b`.
 - External-volume macOS `._*` metadata files are ignored by Git and the schema scan. pip may warn about metadata sidecars; these are not project dependencies.
-- Starlette emits one deprecation warning for its current httpx TestClient integration; tests pass. It does not affect the runtime feed API.
 
 ## Boundaries and next task
 
 No model, upload, job worker, database, auth, graph renderer, reader, chat, revision UI, metrics endpoint, or cloud deployment is implemented. All historical fixtures are manual and explicitly labeled. Abstract-level example notes are not a complete paper summary. Future route contracts do not register live routes.
 
-Exact next task after M0 is verified: M1 frontend owner builds responsive Latest/Timeless educational cards and a reader using agreed document contracts; coordinate with backend owner to expose fixture-backed `GET /api/documents/{document_id}` with public/private access semantics. Install React Flow only for M4. Do not proceed without a new assigned milestone.
+Next three tasks:
+
+1. Commit and push the dependency-lock and handoff correction from an authenticated environment; record the resulting SHA here.
+2. Mark M0 `DONE` only after the push is confirmed.
+3. Assign M1, then have the frontend owner build the responsive Latest/Timeless cards and reader while coordinating the fixture-backed document route with backend.
+
+Do not start M1 without a new assigned milestone. Install React Flow only for M4.
