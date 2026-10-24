@@ -197,8 +197,8 @@
     },
     "/api/topics/search": {
       "get": {
-        "summary": "PLANNED: SearchResponse",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: SearchResponse",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -278,8 +278,8 @@
     },
     "/api/topics/generate": {
       "post": {
-        "summary": "PLANNED: Job",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Job",
+        "x-implemented": true,
         "responses": {
           "202": {
             "description": "Success",
@@ -361,8 +361,8 @@
     },
     "/api/jobs/{job_id}": {
       "get": {
-        "summary": "PLANNED: Job",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Job",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -745,8 +745,8 @@
     },
     "/api/documents/upload": {
       "post": {
-        "summary": "PLANNED: Job",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Job",
+        "x-implemented": true,
         "responses": {
           "202": {
             "description": "Success",

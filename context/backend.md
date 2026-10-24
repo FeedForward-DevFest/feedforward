@@ -1,5 +1,7 @@
 # Backend workstream
 
+M2 backend added: see docs/ingestion.md. PDF upload -> background job -> private normalized document verified with 42 tests. Sessions/jobs/documents are process-local and lost on restart. arXiv connector live verification remains outstanding. No M3 generation runs.
+
 M0 exposes GET /health, /api/health, /api/feed only. App: `backend/app/main.py`; routes: `api/feed.py`; fixture service: `services/feed.py`; canonical types: `models/contracts.py`. See docs/api.md for all planned route contracts and ownership rules.
 
 From root: create backend/.venv, install backend/requirements.txt, run `backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --reload`; tests: `backend/.venv/bin/python -m pytest -q backend/tests`. Export schemas with scripts/export_contracts.py and coordinate TypeScript regeneration after model changes. Fixed fixture paths work independently of working directory.

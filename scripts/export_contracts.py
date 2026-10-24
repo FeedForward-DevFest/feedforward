@@ -58,6 +58,10 @@ for suffix, model in [("", c.Document), ("/graph", c.Graph), ("/flashcards", c.F
 route("/api/documents/upload", "post", c.Job, status="202", auth="session", body={"required":True, "content":{"multipart/form-data":{"schema":{"type":"object", "additionalProperties":False, "required":["file"], "properties":{"file":{"type":"string", "format":"binary", "description":"PDF only, max 10 MiB; validate signature and extraction server-side. Private to session."}}}}}})
 route("/api/chat", "post", c.ChatResponse, body=json_body(c.ChatRequest), auth="session")
 route("/api/admin/metrics", "get", c.MetricsResponse, auth="adminBearer")
+for implemented_path in ['/api/topics/search', '/api/topics/generate', '/api/jobs/{job_id}', '/api/documents/upload']:
+    for operation in paths[implemented_path].values():
+        operation['x-implemented'] = True
+        operation['summary'] = operation['summary'].replace('PLANNED:', 'IMPLEMENTED:')
 for path, methods in paths.items():
     if path.startswith("/api/documents/{"):
         for op in methods.values():

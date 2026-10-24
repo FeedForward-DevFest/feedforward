@@ -1,6 +1,6 @@
 # Active context
 
-- **Milestone:** M1 implemented and locally verified; publication pending. User explicitly assigned M1 on October 24.
+- **Milestone:** M2 backend implementation in progress: PDF normalization, private signed sessions, jobs, public search and arXiv metadata connector added. 42 backend tests pass. Live arXiv validation outstanding. No upload frontend yet.
 - **Owner:** Frontend / M1 integration.
 - **Working:** Nine curated posts (six Latest, three Timeless), topic/text filters, responsive cards, in-app reader, public document API, citations and caveats.
 - **Sources:** frontend/src/App.tsx, frontend/src/styles.css, frontend/src/services/api.ts, backend/app/api/feed.py, backend/app/services/feed.py, fixtures/.

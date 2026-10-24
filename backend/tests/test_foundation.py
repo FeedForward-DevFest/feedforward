@@ -63,7 +63,7 @@ def test_invalid_feed_parameters(client, query):
 
 def test_future_routes_are_not_advertised(client):
     paths = client.get('/openapi.json').json()['paths']
-    assert set(paths) == {'/health', '/api/health', '/api/feed', '/api/documents/{document_id}'}
+    assert set(paths) == {'/health', '/api/health', '/api/feed', '/api/documents/{document_id}', '/api/session', '/api/jobs/{job_id}', '/api/documents/upload', '/api/topics/search', '/api/topics/generate'}
     assert paths['/api/feed']['get']['responses']['422']['content']['application/json']['schema']['$ref'].endswith('/ErrorResponse')
     for path in ['/api/admin/metrics', '/api/documents/missing', '/api/jobs/job-example']:
         response = client.get(path)

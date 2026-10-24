@@ -25,3 +25,6 @@ starlette==1.10.0
 typing-inspection==0.4.4
 typing_extensions==4.16.0
 uvicorn==0.54.0
+PyMuPDF==1.26.7
+python-multipart==0.0.32
+itsdangerous==2.2.0

@@ -30,6 +30,8 @@ app = FastAPI(title="FeedForward API", version="0.1.0", lifespan=lifespan,
               description="Health, curated educational feed and public document reader. Planned routes: contracts/openapi.planned.json.")
 app.add_middleware(CORSMiddleware, allow_origins=[s.strip() for s in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if s.strip()], allow_methods=["GET"], allow_headers=["Content-Type"])
 app.include_router(router)
+from app.api.ingestion import router as ingestion_router
+app.include_router(ingestion_router)
 
 def error_response(request: Request, status: int, code: str, message: str):
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}, "request_id": getattr(request.state, "request_id", "unavailable")})

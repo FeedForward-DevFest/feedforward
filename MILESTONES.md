@@ -28,7 +28,7 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M2 — Ingestion and PDF Upload
 
-**Owner:** Backend. **Dependencies:** M0 contracts; private-session ownership. **Status: TODO**
+**Owner:** Backend. **Dependencies:** M0 contracts; private-session ownership. **Status: IN_PROGRESS**
 
 - [ ] Research metadata connector, approved retrieval, source normalization/deduplication.
 - [ ] PDF size/type validation, PyMuPDF extraction, section normalization and private storage.
