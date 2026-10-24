@@ -505,8 +505,8 @@
     },
     "/api/documents/{document_id}/graph": {
       "get": {
-        "summary": "PLANNED: Graph",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Graph",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -565,8 +565,8 @@
     },
     "/api/documents/{document_id}/flashcards": {
       "get": {
-        "summary": "PLANNED: Flashcards",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Flashcards",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -625,8 +625,8 @@
     },
     "/api/documents/{document_id}/quiz": {
       "get": {
-        "summary": "PLANNED: Quiz",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Quiz",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -855,6 +855,105 @@
             "session": []
           }
         ]
+      }
+    },
+    "/api/documents/{document_id}/generate": {
+      "post": {
+        "summary": "IMPLEMENTED: Job",
+        "x-implemented": true,
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "beginner",
+                "intermediate",
+                "advanced"
+              ],
+              "default": "beginner"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": "Public curated documents allow guests. Private documents and all child resources require an owner session; unauthorized/missing documents return 404."
       }
     },
     "/api/chat": {
@@ -1721,7 +1820,8 @@
             "enum": [
               "topic",
               "pdf",
-              "url"
+              "url",
+              "document"
             ],
             "title": "Input Type",
             "type": "string"

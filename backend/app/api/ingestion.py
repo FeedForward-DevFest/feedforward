@@ -1,5 +1,6 @@
 """Private, bounded in-process ingestion. State expires on server restart."""
 import secrets
+import os
 from datetime import datetime, timezone
 from hashlib import sha256
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response
@@ -11,12 +12,19 @@ router = APIRouter()
 signer = URLSafeTimedSerializer(secrets.token_hex(32))
 jobs = {}
 documents = {}
+artifacts = {}
 
 def owner(request):
     try:
         return signer.loads(request.cookies.get('ff_session', ''), max_age=86400)
     except BadSignature:
         raise HTTPException(404)
+
+def optional_owner(request):
+    try:
+        return signer.loads(request.cookies.get('ff_session', ''), max_age=86400)
+    except BadSignature:
+        return None
 
 def origin_check(request):
     allowed = {'http://localhost:5173', 'http://127.0.0.1:5173', str(request.base_url).rstrip('/')}
@@ -54,6 +62,28 @@ def process(key, data):
         from app.models.contracts import ErrorDetail
         job.state, job.stage = 'failed', 'failed'
         job.error = ErrorDetail(code='processing_failed', message='PDF processing failed.')
+    job.completed_at = datetime.now(timezone.utc)
+
+def process_generation(key, document, level):
+    entry = jobs[key]
+    job = entry['job']
+    job.state, job.stage, job.started_at = 'running', 'generation', datetime.now(timezone.utc)
+    try:
+        from app.ai.generation import generate_learning
+        updated, graph, cards, quiz, evidence = generate_learning(document, level)
+        job.stage = 'validation'
+        documents[(entry['owner'], document.id)] = updated.model_copy(update={'visibility': 'private'})
+        artifacts[(entry['owner'], document.id)] = {'graph': graph, 'flashcards': cards, 'quiz': quiz, 'evidence': evidence}
+        job.result_id, job.state, job.stage = document.id, 'succeeded', 'complete'
+    except (RuntimeError, ValueError) as exc:
+        from app.models.contracts import ErrorDetail
+        job.state, job.stage = 'failed', 'failed'
+        code = str(exc) if str(exc) in {'ollama_generation_failed', 'source_size_invalid', 'unknown_source_reference'} else 'generation_invalid'
+        job.error = ErrorDetail(code=code, message='Learning content generation failed validation or the configured model was unavailable.')
+    except Exception:
+        from app.models.contracts import ErrorDetail
+        job.state, job.stage = 'failed', 'failed'
+        job.error = ErrorDetail(code='generation_failed', message='Learning content generation failed.')
     job.completed_at = datetime.now(timezone.utc)
 
 @router.post('/api/documents/upload', response_model=Job, status_code=202)
@@ -125,3 +155,48 @@ def search(request: Request, q: str = Query(min_length=2, max_length=200), limit
         return 2 if query in p.headline.casefold() or any(query in t for t in p.topic_ids) else int(query in p.summary.casefold())
     matches = sorted((p for p in request.app.state.posts if rank(p)), key=lambda p: (-rank(p), p.id))
     return dict(query=query, items=matches[offset:offset+limit], total=len(matches), limit=limit, offset=offset, next_offset=offset+limit if offset+limit < len(matches) else None)
+
+@router.post('/api/documents/{document_id}/generate', response_model=Job, status_code=202)
+def generate_document(document_id: str, request: Request, tasks: BackgroundTasks,
+                      level: str = Query('beginner', pattern='^(beginner|intermediate|advanced)$')):
+    origin_check(request)
+    user = owner(request)
+    document = documents.get((user, document_id)) or request.app.state.documents.get(document_id)
+    if document is None or (document.visibility == 'private' and (user, document_id) not in documents):
+        raise HTTPException(404)
+    from app.ai.generation import PROMPT_VERSION, source_version
+    model = os.getenv('OLLAMA_MODEL', 'gemma3:1b')
+    key = sha256(f'{user}:{document_id}:{source_version(document)}:{model}:{PROMPT_VERSION}:{level}'.encode()).hexdigest()
+    if key in jobs and jobs[key]['job'].state != 'failed':
+        return jobs[key]['job']
+    if len(jobs) >= 100 or sum(e['owner'] == user for e in jobs.values()) >= 10:
+        raise HTTPException(429)
+    job = Job(job_id=key, input_type='document', input_reference=document_id, state='queued', stage='queued',
+              created_at=datetime.now(timezone.utc), started_at=None, completed_at=None, error=None, result_id=None)
+    jobs[key] = {'owner': user, 'job': job}
+    tasks.add_task(process_generation, key, document, level)
+    return job.model_copy(deep=True)
+
+def owned_artifact(request, document_id, kind):
+    user = owner(request)
+    value = artifacts.get((user, document_id), {}).get(kind)
+    if value is None:
+        raise HTTPException(404)
+    return value
+
+from app.models.contracts import Graph, Flashcards, Quiz
+
+@router.get('/api/documents/{document_id}/graph', response_model=Graph)
+def graph(document_id: str, request: Request, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    return owned_artifact(request, document_id, 'graph')
+
+@router.get('/api/documents/{document_id}/flashcards', response_model=Flashcards)
+def flashcards(document_id: str, request: Request, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    return owned_artifact(request, document_id, 'flashcards')
+
+@router.get('/api/documents/{document_id}/quiz', response_model=Quiz)
+def quiz(document_id: str, request: Request, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    return owned_artifact(request, document_id, 'quiz')

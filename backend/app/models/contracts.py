@@ -208,7 +208,7 @@ class ErrorResponse(Contract):
 
 class Job(Contract):
     job_id: Identifier
-    input_type: Literal["topic", "pdf", "url"]
+    input_type: Literal["topic", "pdf", "url", "document"]
     input_reference: Text
     state: Literal["queued", "running", "succeeded", "failed"]
     stage: Literal["queued", "retrieval", "extraction", "generation", "validation", "complete", "failed"]

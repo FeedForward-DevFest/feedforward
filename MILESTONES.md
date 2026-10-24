@@ -38,13 +38,13 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M3 — Gemma Learning Engine
 
-**Owner:** AI. **Dependencies:** M0 contracts; normalized document fixture or M2 output. **Status: TODO**
+**Owner:** AI. **Dependencies:** M0 contracts; normalized document fixture or M2 output. **Status: BLOCKED**
 
-- [ ] Evaluate small Gemma on available hardware via Ollama; common provider boundary.
-- [ ] Source-grounded summaries by level, structured graph, approximately five flashcards and five MCQs.
-- [ ] Output/provenance validation, honest model metadata, caching and fallback behavior.
+- [ ] Evaluate small Gemma on available hardware via Ollama (runtime verified CPU-only; model registry blocked pending environment publication).
+- [x] Source-grounded summaries by level, structured graph, approximately five flashcards and five MCQs.
+- [x] Output/provenance validation, honest model metadata, caching and fallback behavior.
 
-**Acceptance:** A sample paper produces valid source-backed learning content with demonstrable Gemma processing. **Verification:** Not run.
+**Acceptance:** A sample paper produces valid source-backed learning content with demonstrable Gemma processing. **Verification:** Provider and API integration tests pass with a deterministic provider double; genuine model evaluation remains blocked by registry egress.
 
 ## M4 — Interactive Knowledge Map
 

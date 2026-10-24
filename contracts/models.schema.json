@@ -706,7 +706,8 @@
           "enum": [
             "topic",
             "pdf",
-            "url"
+            "url",
+            "document"
           ],
           "title": "Input Type",
           "type": "string"

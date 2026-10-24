@@ -167,7 +167,7 @@ export type SourceReferences10 = [string, ...string[]];
  */
 export type SourceReferences11 = [SourceReference, ...SourceReference[]];
 export type JobId = string;
-export type InputType = "topic" | "pdf" | "url";
+export type InputType = "topic" | "pdf" | "url" | "document";
 export type InputReference = string;
 export type State = "queued" | "running" | "succeeded" | "failed";
 export type Stage = "queued" | "retrieval" | "extraction" | "generation" | "validation" | "complete" | "failed";

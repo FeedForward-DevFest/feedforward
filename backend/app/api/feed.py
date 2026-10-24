@@ -19,13 +19,17 @@ def feed(request: Request, mode: Mode = "latest",
 
 @router.get('/api/documents/{document_id}', response_model=Document, tags=['documents'])
 def document(request: Request, document_id: Annotated[str, Path(pattern=r'^[a-z0-9][a-z0-9_-]{0,79}$')]):
-    item = request.app.state.documents.get(document_id)
+    from app.api.ingestion import documents, optional_owner
+    user = optional_owner(request)
+    owned_item = documents.get((user, document_id)) if user else None
+    item = owned_item
     if item is None:
-        from app.api.ingestion import documents, owner
-        item = documents.get((owner(request), document_id))
-        if item is not None:
-            from fastapi.responses import JSONResponse
-            return JSONResponse(item.model_dump(mode='json'), headers={'Cache-Control': 'no-store'})
-    if item is None or item.visibility != 'public':
+        item = request.app.state.documents.get(document_id)
+    if item is None:
+        raise HTTPException(status_code=404)
+    if item.visibility == 'private' and owned_item is not None:
+        from fastapi.responses import JSONResponse
+        return JSONResponse(item.model_dump(mode='json'), headers={'Cache-Control': 'no-store'})
+    if item.visibility != 'public':
         raise HTTPException(status_code=404)
     return item
