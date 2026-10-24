@@ -1,0 +1,78 @@
+# FeedForward
+
+**Discover. Understand. Remember.** Educational discovery for the GDG DevFest Education Path.
+
+M0 foundation: React/Vite/TypeScript frontend, FastAPI seeded feed, shared schemas, validation tests, and concise workstream handoffs. No AI generation, upload, authentication, database, or cloud deployment is implemented yet. Samples are manually curated historical content, explicitly labeled in the UI.
+
+## Start here
+
+Future sessions: read [NOW.md](NOW.md), then your file in `context/` and [API contracts](docs/api.md). [PROJECT.md](PROJECT.md) preserves the full supplied kickoff specification. Stop at the assigned milestone.
+
+## Local setup (macOS/Linux)
+
+Prerequisites: Git; Node 24 LTS recommended (`nvm use` with nvm installed), Node >=22.12; Python >=3.12. Verified runtime details are recorded in HANDOFF.md. Install dependencies from the committed locks. No API keys, Google account, Ollama, or `.env` file is required for M0.
+
+```bash
+git clone https://github.com/FeedForward-DevFest/feedforward.git
+cd feedforward
+python3 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+npm --prefix frontend ci
+```
+
+Backend, from the repository root:
+
+```bash
+backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload --no-access-log
+```
+
+Frontend, in a second terminal from the repository root:
+
+```bash
+npm --prefix frontend run dev
+```
+
+Open http://127.0.0.1:5173. Vite proxies `/api` to port 8000. The small feed preview switches fixture categories and links to original sources; the in-app reader and full feed design belong to M1. API docs: http://127.0.0.1:8000/docs. Backend startup validates fixtures; missing/corrupt data deliberately prevents readiness.
+
+```bash
+curl http://127.0.0.1:8000/health
+curl 'http://127.0.0.1:8000/api/feed?mode=timeless&limit=1&offset=0'
+```
+
+Optional configuration: `.env.example` documents server environment variables (export them in your shell; no dotenv loader is installed). Frontend-only `VITE_API_BASE_URL` goes in `frontend/.env.local` if needed and is public. Never place secrets in `VITE_*`. Production builds require a configured API origin or same-origin `/api` routing; Vite's development proxy is not part of the static build.
+
+Windows: use `py -m venv backend/.venv` and replace `backend/.venv/bin/python` with `backend/.venv/Scripts/python.exe`; Windows startup has not been verified here.
+
+## Verify
+
+```bash
+backend/.venv/bin/python -m pytest -q backend/tests
+backend/.venv/bin/python scripts/export_contracts.py --check
+npm --prefix frontend run types:check
+npm --prefix frontend run build
+```
+
+The Python models are canonical. To change a contract deliberately, edit `backend/app/models/contracts.py`, regenerate both artifacts, and run all checks:
+
+```bash
+backend/.venv/bin/python scripts/export_contracts.py
+npm --prefix frontend run types:generate
+```
+
+Commit generated JSON Schema/OpenAPI, TypeScript, and lock files together. JSON Schema validates shape; Pydantic additionally validates graph/source references, quiz options, and job lifecycle. Run server validation before publishing model output.
+
+## Structure
+
+```text
+context/       Four independent developer handoffs
+contracts/     Generated JSON schemas + planned OpenAPI
+frontend/      React, Vite, TypeScript, Tailwind, Lucide
+backend/app/   API, models, fixture service, logging; future layer boundaries
+backend/tests/ API and contract validation
+fixtures/      Manual, source-backed example records
+scripts/       Contract and frontend type generation
+docs/          API semantics, architecture, deployment plan
+.github/       Foundation CI workflow
+```
+
+Firestore, Firebase Auth/Hosting, Cloud Run, React Flow, PyMuPDF, and Gemma providers are deferred to their milestones to avoid unused dependencies. See [MILESTONES.md](MILESTONES.md) for acceptance criteria and ownership. The repository is private; teammates need collaborator or organization access before cloning.

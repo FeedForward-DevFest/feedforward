@@ -1,0 +1,2627 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeedForward v1 contracts (includes unimplemented routes)",
+    "version": "0.1.0",
+    "description": "Design contract only. Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "IMPLEMENTED M0: HealthResponse",
+        "x-implemented": true,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "IMPLEMENTED M0: HealthResponse",
+        "x-implemented": true,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feed": {
+      "get": {
+        "summary": "IMPLEMENTED M0: FeedResponse",
+        "x-implemented": true,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "latest",
+                "timeless"
+              ],
+              "default": "latest"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/topics/search": {
+      "get": {
+        "summary": "PLANNED: SearchResponse",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/topics/generate": {
+      "post": {
+        "summary": "PLANNED: Job",
+        "x-implemented": false,
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/jobs/{job_id}": {
+      "get": {
+        "summary": "PLANNED: Job",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/documents/{document_id}": {
+      "get": {
+        "summary": "PLANNED: Document",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          }
+        ],
+        "description": "Public curated documents allow guests. Private documents and all child resources require an owner session; unauthorized/missing documents return 404."
+      }
+    },
+    "/api/documents/{document_id}/graph": {
+      "get": {
+        "summary": "PLANNED: Graph",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          }
+        ],
+        "description": "Public curated documents allow guests. Private documents and all child resources require an owner session; unauthorized/missing documents return 404."
+      }
+    },
+    "/api/documents/{document_id}/flashcards": {
+      "get": {
+        "summary": "PLANNED: Flashcards",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Flashcards"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          }
+        ],
+        "description": "Public curated documents allow guests. Private documents and all child resources require an owner session; unauthorized/missing documents return 404."
+      }
+    },
+    "/api/documents/{document_id}/quiz": {
+      "get": {
+        "summary": "PLANNED: Quiz",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quiz"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          }
+        ],
+        "description": "Public curated documents allow guests. Private documents and all child resources require an owner session; unauthorized/missing documents return 404."
+      }
+    },
+    "/api/documents/{document_id}/related": {
+      "get": {
+        "summary": "PLANNED: RelatedResponse",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelatedResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+            }
+          }
+        ],
+        "description": "Public curated documents allow guests. Private documents and all child resources require an owner session; unauthorized/missing documents return 404."
+      }
+    },
+    "/api/documents/upload": {
+      "post": {
+        "summary": "PLANNED: Job",
+        "x-implemented": false,
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Upload rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Upload rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Upload rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PDF only, max 10 MiB; validate signature and extraction server-side. Private to session."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "summary": "PLANNED: ChatResponse",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/admin/metrics": {
+      "get": {
+        "summary": "PLANNED: MetricsResponse",
+        "x-implemented": false,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "selected_node_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Selected Node Id"
+          },
+          "level": {
+            "default": "beginner",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_id",
+          "question"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "ChatResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "title": "Source References",
+            "type": "array"
+          },
+          "evidence_status": {
+            "enum": [
+              "supported",
+              "partial",
+              "insufficient"
+            ],
+            "title": "Evidence Status",
+            "type": "string"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationMetadata"
+          }
+        },
+        "required": [
+          "answer",
+          "source_references",
+          "evidence_status",
+          "generation"
+        ],
+        "title": "ChatResponse",
+        "type": "object"
+      },
+      "Document": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "authors": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Authors",
+            "type": "array"
+          },
+          "published_at": {
+            "format": "date",
+            "title": "Published At",
+            "type": "string"
+          },
+          "publication": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Publication",
+            "type": "string"
+          },
+          "original_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Original Url",
+            "type": "string"
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "private"
+            ],
+            "title": "Visibility",
+            "type": "string"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "key_findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Key Findings",
+            "type": "array"
+          },
+          "important_numbers": {
+            "items": {
+              "$ref": "#/components/schemas/ImportantNumber"
+            },
+            "title": "Important Numbers",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "summary_variants": {
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            },
+            "title": "Summary Variants",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationMetadata"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "authors",
+          "published_at",
+          "publication",
+          "original_url",
+          "visibility",
+          "sections",
+          "key_findings",
+          "important_numbers",
+          "limitations",
+          "summary_variants",
+          "source_references",
+          "generation"
+        ],
+        "title": "Document",
+        "type": "object"
+      },
+      "Edge": {
+        "additionalProperties": false,
+        "properties": {
+          "edge_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Edge Id",
+            "type": "string"
+          },
+          "source_node_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Source Node Id",
+            "type": "string"
+          },
+          "target_node_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Target Node Id",
+            "type": "string"
+          },
+          "relationship_type": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Relationship Type",
+            "type": "string"
+          },
+          "relationship_explanation": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Relationship Explanation",
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "edge_id",
+          "source_node_id",
+          "target_node_id",
+          "relationship_type",
+          "relationship_explanation",
+          "source_references"
+        ],
+        "title": "Edge",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "FeedResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Post"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "limit": {
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "data_mode": {
+            "const": "fixtures",
+            "title": "Data Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "next_offset",
+          "data_mode"
+        ],
+        "title": "FeedResponse",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "statement": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Statement",
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "statement",
+          "source_references"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "Flashcard": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "answer": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "related_concept_ids": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "title": "Related Concept Ids",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "answer",
+          "explanation",
+          "related_concept_ids",
+          "source_references"
+        ],
+        "title": "Flashcard",
+        "type": "object"
+      },
+      "Flashcards": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/Flashcard"
+            },
+            "minItems": 1,
+            "title": "Cards",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationMetadata"
+          }
+        },
+        "required": [
+          "document_id",
+          "cards",
+          "source_references",
+          "generation"
+        ],
+        "title": "Flashcards",
+        "type": "object"
+      },
+      "GenerateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Topic",
+            "type": "string"
+          },
+          "level": {
+            "default": "beginner",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "title": "GenerateRequest",
+        "type": "object"
+      },
+      "GenerationMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "enum": [
+              "manual",
+              "ollama",
+              "gemini"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "is_fixture": {
+            "title": "Is Fixture",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "generated_at",
+          "is_fixture"
+        ],
+        "title": "GenerationMetadata",
+        "type": "object"
+      },
+      "Graph": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "maxItems": 300,
+            "title": "Edges",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationMetadata"
+          }
+        },
+        "required": [
+          "document_id",
+          "nodes",
+          "edges",
+          "source_references",
+          "generation"
+        ],
+        "title": "Graph",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "service": {
+            "const": "feedforward-api",
+            "title": "Service",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "data_mode": {
+            "const": "fixtures",
+            "title": "Data Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service",
+          "version",
+          "data_mode"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ImportantNumber": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Metric",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          },
+          "unit": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "benchmark": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Benchmark",
+            "type": "string"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "context": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Context",
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "metric",
+          "value",
+          "unit",
+          "benchmark",
+          "baseline",
+          "context",
+          "source_references"
+        ],
+        "title": "ImportantNumber",
+        "type": "object"
+      },
+      "Job": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "input_type": {
+            "enum": [
+              "topic",
+              "pdf",
+              "url"
+            ],
+            "title": "Input Type",
+            "type": "string"
+          },
+          "input_reference": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Input Reference",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "queued",
+              "retrieval",
+              "extraction",
+              "generation",
+              "validation",
+              "complete",
+              "failed"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Id"
+          }
+        },
+        "required": [
+          "job_id",
+          "input_type",
+          "input_reference",
+          "state",
+          "stage",
+          "created_at",
+          "started_at",
+          "completed_at",
+          "error",
+          "result_id"
+        ],
+        "title": "Job",
+        "type": "object"
+      },
+      "LearningContent": {
+        "additionalProperties": false,
+        "properties": {
+          "objectives": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Objectives",
+            "type": "array"
+          },
+          "enduring_relevance": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enduring Relevance"
+          },
+          "historical_caveat": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Historical Caveat"
+          }
+        },
+        "required": [
+          "objectives",
+          "enduring_relevance",
+          "historical_caveat"
+        ],
+        "title": "LearningContent",
+        "type": "object"
+      },
+      "MetricsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "collected_at": {
+            "format": "date-time",
+            "title": "Collected At",
+            "type": "string"
+          },
+          "window_started_at": {
+            "format": "date-time",
+            "title": "Window Started At",
+            "type": "string"
+          },
+          "sources_fetched": {
+            "minimum": 0,
+            "title": "Sources Fetched",
+            "type": "integer"
+          },
+          "processing_jobs": {
+            "minimum": 0,
+            "title": "Processing Jobs",
+            "type": "integer"
+          },
+          "job_success_rate": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Success Rate"
+          },
+          "failed_jobs": {
+            "minimum": 0,
+            "title": "Failed Jobs",
+            "type": "integer"
+          },
+          "average_generation_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Generation Ms"
+          },
+          "average_feed_latency_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Feed Latency Ms"
+          },
+          "validation_failures": {
+            "minimum": 0,
+            "title": "Validation Failures",
+            "type": "integer"
+          },
+          "api_errors": {
+            "minimum": 0,
+            "title": "Api Errors",
+            "type": "integer"
+          },
+          "documents_processed": {
+            "minimum": 0,
+            "title": "Documents Processed",
+            "type": "integer"
+          },
+          "model_usage": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Usage"
+          }
+        },
+        "required": [
+          "collected_at",
+          "window_started_at",
+          "sources_fetched",
+          "processing_jobs",
+          "job_success_rate",
+          "failed_jobs",
+          "average_generation_ms",
+          "average_feed_latency_ms",
+          "validation_failures",
+          "api_errors",
+          "documents_processed",
+          "model_usage"
+        ],
+        "title": "MetricsResponse",
+        "type": "object"
+      },
+      "Node": {
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Node Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "concept_type": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Concept Type",
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "node_id",
+          "label",
+          "description",
+          "concept_type",
+          "source_references"
+        ],
+        "title": "Node",
+        "type": "object"
+      },
+      "Post": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "headline": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Headline",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "topic_ids": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Topic Ids",
+            "type": "array"
+          },
+          "source_ids": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "published_at": {
+            "format": "date",
+            "title": "Published At",
+            "type": "string"
+          },
+          "difficulty": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "latest",
+              "timeless"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "reading_time_minutes": {
+            "maximum": 240,
+            "minimum": 1,
+            "title": "Reading Time Minutes",
+            "type": "integer"
+          },
+          "learning_content": {
+            "$ref": "#/components/schemas/LearningContent"
+          },
+          "visual": {
+            "$ref": "#/components/schemas/Visual"
+          },
+          "document_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationMetadata"
+          }
+        },
+        "required": [
+          "id",
+          "headline",
+          "summary",
+          "topic_ids",
+          "source_ids",
+          "sources",
+          "published_at",
+          "difficulty",
+          "mode",
+          "reading_time_minutes",
+          "learning_content",
+          "visual",
+          "document_id",
+          "generation"
+        ],
+        "title": "Post",
+        "type": "object"
+      },
+      "Quiz": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuizQuestion"
+            },
+            "minItems": 1,
+            "title": "Questions",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/GenerationMetadata"
+          }
+        },
+        "required": [
+          "document_id",
+          "questions",
+          "source_references",
+          "generation"
+        ],
+        "title": "Quiz",
+        "type": "object"
+      },
+      "QuizQuestion": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Options",
+            "type": "array"
+          },
+          "correct_answer_index": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Correct Answer Index",
+            "type": "integer"
+          },
+          "explanation": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "related_concept_ids": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "title": "Related Concept Ids",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "options",
+          "correct_answer_index",
+          "explanation",
+          "related_concept_ids",
+          "source_references"
+        ],
+        "title": "QuizQuestion",
+        "type": "object"
+      },
+      "RelatedResource": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "paper",
+              "article",
+              "video"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "kind",
+          "source"
+        ],
+        "title": "RelatedResource",
+        "type": "object"
+      },
+      "RelatedResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RelatedResource"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "document_id",
+          "items"
+        ],
+        "title": "RelatedResponse",
+        "type": "object"
+      },
+      "SearchResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Post"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "limit": {
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          }
+        },
+        "required": [
+          "query",
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "next_offset"
+        ],
+        "title": "SearchResponse",
+        "type": "object"
+      },
+      "Section": {
+        "additionalProperties": false,
+        "properties": {
+          "section_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Section Id",
+            "type": "string"
+          },
+          "heading": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Heading",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "section_id",
+          "heading",
+          "text",
+          "source_references"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
+      "SourceReference": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Locator",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "title",
+          "url",
+          "locator"
+        ],
+        "title": "SourceReference",
+        "type": "object"
+      },
+      "Summary": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "tldr": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Tldr",
+            "type": "string"
+          },
+          "problem": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Problem",
+            "type": "string"
+          },
+          "methodology": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Methodology",
+            "type": "string"
+          },
+          "contributions": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Contributions",
+            "type": "array"
+          },
+          "terminology": {
+            "items": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "title": "Terminology",
+            "type": "array"
+          },
+          "datasets_and_benchmarks": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Datasets And Benchmarks",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "why_it_matters": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Why It Matters",
+            "type": "string"
+          },
+          "related_concepts": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "title": "Related Concepts",
+            "type": "array"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source References",
+            "type": "array"
+          }
+        },
+        "required": [
+          "level",
+          "tldr",
+          "problem",
+          "methodology",
+          "contributions",
+          "terminology",
+          "datasets_and_benchmarks",
+          "limitations",
+          "why_it_matters",
+          "related_concepts",
+          "source_references"
+        ],
+        "title": "Summary",
+        "type": "object"
+      },
+      "Term": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Term",
+            "type": "string"
+          },
+          "definition": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Definition",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "definition"
+        ],
+        "title": "Term",
+        "type": "object"
+      },
+      "Visual": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "illustration",
+              "image"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "alt": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Alt",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "format": "uri",
+                "maxLength": 2083,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "kind",
+          "alt",
+          "url"
+        ],
+        "title": "Visual",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "ff_session",
+        "description": "Future server-issued, signed HttpOnly session; not implemented in M0."
+      },
+      "adminBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Future verified Firebase ID token with admin custom claim. Deny by default."
+      }
+    }
+  }
+}

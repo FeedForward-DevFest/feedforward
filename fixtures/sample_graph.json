@@ -1,0 +1,49 @@
+{
+  "document_id": "doc-attention",
+  "nodes": [
+    {
+      "node_id": "transformer",
+      "label": "Transformer",
+      "description": "The proposed architecture.",
+      "concept_type": "architecture",
+      "source_references": [
+        "attention-paper"
+      ]
+    },
+    {
+      "node_id": "attention",
+      "label": "Attention",
+      "description": "The central mechanism used by the architecture.",
+      "concept_type": "mechanism",
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "transformer-uses-attention",
+      "source_node_id": "transformer",
+      "target_node_id": "attention",
+      "relationship_type": "uses",
+      "relationship_explanation": "The Transformer is based on attention.",
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "source_references": [
+    {
+      "source_id": "attention-paper",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "locator": "Abstract; source checked 2026-10-24"
+    }
+  ],
+  "generation": {
+    "provider": "manual",
+    "model": null,
+    "generated_at": null,
+    "is_fixture": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "topic": {
+      "maxLength": 200,
+      "minLength": 2,
+      "title": "Topic",
+      "type": "string"
+    },
+    "level": {
+      "default": "beginner",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+    }
+  },
+  "required": [
+    "topic"
+  ],
+  "title": "GenerateRequest",
+  "type": "object"
+}

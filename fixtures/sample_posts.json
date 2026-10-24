@@ -1,0 +1,90 @@
+[
+  {
+    "id": "post-gemma3",
+    "headline": "Meet the ideas behind Gemma 3",
+    "summary": "An entry point into the Gemma 3 technical report and the questions behind evaluating language models.",
+    "topic_ids": [
+      "machine-learning",
+      "language-models"
+    ],
+    "source_ids": [
+      "gemma3-report"
+    ],
+    "sources": [
+      {
+        "source_id": "gemma3-report",
+        "title": "Gemma 3 Technical Report",
+        "url": "https://arxiv.org/abs/2503.19786",
+        "locator": "Title and abstract; source checked 2026-10-24"
+      }
+    ],
+    "published_at": "2025-03-25",
+    "difficulty": "beginner",
+    "mode": "latest",
+    "reading_time_minutes": 4,
+    "learning_content": {
+      "objectives": [
+        "Identify the central research idea.",
+        "Read the original source and its limitations."
+      ],
+      "enduring_relevance": null,
+      "historical_caveat": "A 2025 sample report, not a current news item."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract blue overlapping circles representing connected ideas"
+    },
+    "document_id": "doc-gemma3",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-attention",
+    "headline": "Attention, without recurrence",
+    "summary": "The Transformer uses attention in place of recurrent and convolutional layers for sequence transduction.",
+    "topic_ids": [
+      "machine-learning",
+      "attention"
+    ],
+    "source_ids": [
+      "attention-paper"
+    ],
+    "sources": [
+      {
+        "source_id": "attention-paper",
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "locator": "Abstract; source checked 2026-10-24"
+      }
+    ],
+    "published_at": "2017-06-12",
+    "difficulty": "beginner",
+    "mode": "timeless",
+    "reading_time_minutes": 4,
+    "learning_content": {
+      "objectives": [
+        "Identify the central research idea.",
+        "Read the original source and its limitations."
+      ],
+      "enduring_relevance": "Attention remains a useful architectural concept.",
+      "historical_caveat": "Historical research; reported comparisons are not current rankings."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Overlapping green circles representing attention relationships"
+    },
+    "document_id": "doc-attention",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  }
+]

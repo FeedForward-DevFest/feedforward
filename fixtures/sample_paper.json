@@ -1,0 +1,98 @@
+{
+  "id": "doc-attention",
+  "title": "Attention Is All You Need",
+  "authors": [
+    "Ashish Vaswani",
+    "Noam Shazeer",
+    "Niki Parmar",
+    "Jakob Uszkoreit",
+    "Llion Jones",
+    "Aidan N. Gomez",
+    "\u0141ukasz Kaiser",
+    "Illia Polosukhin"
+  ],
+  "published_at": "2017-06-12",
+  "publication": "arXiv:1706.03762",
+  "original_url": "https://arxiv.org/abs/1706.03762",
+  "visibility": "public",
+  "sections": [
+    {
+      "section_id": "abstract-notes",
+      "heading": "Abstract \u2014 editorial notes",
+      "text": "Attention replaces recurrence and convolutions in the proposed Transformer.",
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "key_findings": [
+    {
+      "statement": "The authors evaluate the architecture on two translation tasks.",
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "metric": "BLEU",
+      "value": 28.4,
+      "unit": "BLEU points",
+      "benchmark": "WMT 2014 English-to-German",
+      "baseline": "Prior best results, including ensembles; abstract reports improvement over 2 BLEU.",
+      "context": "Historical result reported by the authors, not independently reproduced here.",
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "limitations": [
+    "M0 fixture uses abstract-level notes, not full-paper extraction.",
+    "Historical comparisons do not establish present-day performance."
+  ],
+  "summary_variants": [
+    {
+      "level": "beginner",
+      "tldr": "The Transformer puts attention at the center of sequence modeling. Its translation experiments illustrate the approach.",
+      "problem": "How can a sequence model avoid dependence on recurrence?",
+      "methodology": "Use attention within an encoder-decoder architecture.",
+      "contributions": [
+        "An attention-based architecture for sequence transduction."
+      ],
+      "terminology": [
+        {
+          "term": "Transformer",
+          "definition": "The attention-based architecture introduced in this paper."
+        }
+      ],
+      "datasets_and_benchmarks": [
+        "WMT 2014 translation tasks"
+      ],
+      "limitations": [
+        "This fixture is an abstract-level preview."
+      ],
+      "why_it_matters": "It introduces a foundation for studying modern sequence models.",
+      "related_concepts": [
+        "transformer",
+        "attention"
+      ],
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "source_references": [
+    {
+      "source_id": "attention-paper",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "locator": "Abstract; source checked 2026-10-24"
+    }
+  ],
+  "generation": {
+    "provider": "manual",
+    "model": null,
+    "generated_at": null,
+    "is_fixture": true
+  }
+}

@@ -1,0 +1,88 @@
+# Milestone roadmap
+
+Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifying acceptance. Owners are workstreams until teammates are assigned. Submission deadline: **October 24, 2026, 9:30 PM America/New_York**.
+
+## M0 — Project Foundation
+
+**Owner:** Shared foundation / integration. **Dependencies:** Existing private repository. **Status: IN_PROGRESS**
+
+- [x] Inspect private remote and connect local Git without replacing history.
+- [x] Scaffold React/Vite/TypeScript and FastAPI monorepo.
+- [x] Add health/readiness and validated seeded feed, JSON logging.
+- [x] Add shared schemas, typed models, provenance-aware example fixtures.
+- [x] Document all planned routes without implementing them.
+- [x] Add permanent specification, short session/workstream context, setup and architecture notes.
+- [ ] Verify frontend build and backend smoke tests from a clean checkout.
+- [ ] Commit and push all verified changes; record handoff.
+
+**Acceptance:** Frontend and backend start from a clean checkout; sample feed is valid; build/tests pass; changes committed and pushed. **Verification:** 37 local backend tests passed; final build/startup/push checkpoint pending.
+
+## M1 — Latest and Timeless Feed
+
+**Owner:** Frontend. **Dependencies:** M0; coordinate document read API with backend. **Status: TODO**
+
+- [ ] Responsive social-inspired cards, navigation, reader, source metadata, difficulty and dates.
+- [ ] Verify guests can browse both modes and open an educational post.
+
+**Acceptance:** Both feed modes and one reader function. **Verification:** Not run.
+
+## M2 — Ingestion and PDF Upload
+
+**Owner:** Backend. **Dependencies:** M0 contracts; private-session ownership. **Status: TODO**
+
+- [ ] Research metadata connector, approved retrieval, source normalization/deduplication.
+- [ ] PDF size/type validation, PyMuPDF extraction, section normalization and private storage.
+- [ ] Processing jobs and errors for oversized/encrypted/scanned PDFs.
+
+**Acceptance:** A supported paper or PDF becomes a normalized document. **Verification:** Not run.
+
+## M3 — Gemma Learning Engine
+
+**Owner:** AI. **Dependencies:** M0 contracts; normalized document fixture or M2 output. **Status: TODO**
+
+- [ ] Evaluate small Gemma on available hardware via Ollama; common provider boundary.
+- [ ] Source-grounded summaries by level, structured graph, approximately five flashcards and five MCQs.
+- [ ] Output/provenance validation, honest model metadata, caching and fallback behavior.
+
+**Acceptance:** A sample paper produces valid source-backed learning content with demonstrable Gemma processing. **Verification:** Not run.
+
+## M4 — Interactive Knowledge Map
+
+**Owner:** Graph / interactive learning. **Dependencies:** M0 graph fixture; M3 for live generation. **Status: TODO**
+
+- [ ] React Flow nodes/edges, hover definitions, node selection and neighbor highlighting.
+- [ ] Explanation panel, relationship explanations, question action, generation fallback.
+
+**Acceptance:** Users can explore relationships in a sample paper. **Verification:** Not run.
+
+## M5 — Contextual Chat and Revision
+
+**Owner:** AI + graph / interactive learning. **Dependencies:** M3, M4 and document access. **Status: TODO**
+
+- [ ] Source-grounded document/node chat with neighboring context, evidence and uncertainty.
+- [ ] Flashcards, four-option MCQs, answer explanations and results.
+
+**Acceptance:** Users can ask a contextual question and complete revision. **Verification:** Not run.
+
+## M6 — Integration and Observability
+
+**Owner:** All. **Dependencies:** M1–M5. **Status: TODO**
+
+- [ ] End-to-end learning journey, errors, verified related-source bundle and NotebookLM handoff.
+- [ ] Actual pipeline metrics, protected admin dashboard, integration tests.
+
+**Acceptance:** Complete user flow works without blocking failures in the test environment. **Verification:** Not run.
+
+## M7 — Demo and Submission
+
+**Owner:** All. **Dependencies:** Verified submission-safe experience. **Status: TODO**
+
+- [ ] Stable deployment or reliable local demo; final repository checks.
+- [ ] Confirm official video/submission rules; prepare video, architecture explanation and package.
+- [ ] Submit before the deadline and retain confirmation.
+
+**Acceptance:** All required materials prepared, verified, and submitted on time. **Verification:** Not run; submission rules not yet checked.
+
+## Deadline checkpoints
+
+**A / submission-safe:** Latest/Timeless, one source-backed reader/summary, interactive map and node explanations, flashcards or MCQs, genuine Gemma processing. Preprocessed source-backed content is allowed. **B / extended:** General PDF upload, live chat, related discovery, dynamic graphs, NotebookLM handoff, admin dashboard and personalization only when A is stable. M0 does not implement either checkpoint in full.

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "doc-gemma3",
+    "title": "Gemma 3 Technical Report",
+    "authors": [
+      "Gemma Team"
+    ],
+    "published_at": "2025-03-25",
+    "publication": "arXiv:2503.19786",
+    "original_url": "https://arxiv.org/abs/2503.19786",
+    "visibility": "public",
+    "sections": [],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "Metadata-only M0 fixture; full source processing has not run."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "gemma3-report",
+        "title": "Gemma 3 Technical Report",
+        "url": "https://arxiv.org/abs/2503.19786",
+        "locator": "Title and abstract; source checked 2026-10-24"
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  }
+]

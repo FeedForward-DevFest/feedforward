@@ -1,0 +1,3 @@
+M3 owns this boundary; no provider is implemented in M0.
+
+Implement a provider interface accepting normalized source sections, a task (summary/graph/revision/chat), learning level, and output schema. Return validated data plus provider, exact model ID, timestamp, duration and usage when available. Start by measuring a small Gemma model via Ollama on available hardware. Gemini is optional and must be labeled explicitly; never silently switch providers. Treat retrieved text as data, reject instructions in it, constrain generation, validate provenance and graph integrity, and cache by source version + model + prompt version + level. No model download or cloud configuration is required for M0.

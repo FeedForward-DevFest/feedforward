@@ -1,0 +1,38 @@
+{
+  "document_id": "doc-attention",
+  "questions": [
+    {
+      "id": "quiz-attention",
+      "question": "Which mechanism underpins the proposed architecture?",
+      "options": [
+        "Attention",
+        "Recurrence alone",
+        "Convolution alone",
+        "A lookup table alone"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The architecture is based on attention mechanisms.",
+      "related_concept_ids": [
+        "transformer",
+        "attention"
+      ],
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "source_references": [
+    {
+      "source_id": "attention-paper",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "locator": "Abstract; source checked 2026-10-24"
+    }
+  ],
+  "generation": {
+    "provider": "manual",
+    "model": null,
+    "generated_at": null,
+    "is_fixture": true
+  }
+}

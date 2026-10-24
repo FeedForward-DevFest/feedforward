@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "source_references": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement",
+        "source_references"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "GenerationMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "manual",
+            "ollama",
+            "gemini"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "generated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generated At"
+        },
+        "is_fixture": {
+          "title": "Is Fixture",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "generated_at",
+        "is_fixture"
+      ],
+      "title": "GenerationMetadata",
+      "type": "object"
+    },
+    "ImportantNumber": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "benchmark": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Benchmark",
+          "type": "string"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline"
+        },
+        "context": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Context",
+          "type": "string"
+        },
+        "source_references": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric",
+        "value",
+        "unit",
+        "benchmark",
+        "baseline",
+        "context",
+        "source_references"
+      ],
+      "title": "ImportantNumber",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "heading": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Heading",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_references": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section_id",
+        "heading",
+        "text",
+        "source_references"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "url",
+        "locator"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "tldr": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Tldr",
+          "type": "string"
+        },
+        "problem": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Problem",
+          "type": "string"
+        },
+        "methodology": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Methodology",
+          "type": "string"
+        },
+        "contributions": {
+          "items": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Contributions",
+          "type": "array"
+        },
+        "terminology": {
+          "items": {
+            "$ref": "#/$defs/Term"
+          },
+          "title": "Terminology",
+          "type": "array"
+        },
+        "datasets_and_benchmarks": {
+          "items": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Datasets And Benchmarks",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "why_it_matters": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Why It Matters",
+          "type": "string"
+        },
+        "related_concepts": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Related Concepts",
+          "type": "array"
+        },
+        "source_references": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "tldr",
+        "problem",
+        "methodology",
+        "contributions",
+        "terminology",
+        "datasets_and_benchmarks",
+        "limitations",
+        "why_it_matters",
+        "related_concepts",
+        "source_references"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Term",
+          "type": "string"
+        },
+        "definition": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "term",
+        "definition"
+      ],
+      "title": "Term",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "authors": {
+      "items": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Authors",
+      "type": "array"
+    },
+    "published_at": {
+      "format": "date",
+      "title": "Published At",
+      "type": "string"
+    },
+    "publication": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Publication",
+      "type": "string"
+    },
+    "original_url": {
+      "format": "uri",
+      "maxLength": 2083,
+      "minLength": 1,
+      "title": "Original Url",
+      "type": "string"
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Visibility",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "key_findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Key Findings",
+      "type": "array"
+    },
+    "important_numbers": {
+      "items": {
+        "$ref": "#/$defs/ImportantNumber"
+      },
+      "title": "Important Numbers",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "summary_variants": {
+      "items": {
+        "$ref": "#/$defs/Summary"
+      },
+      "title": "Summary Variants",
+      "type": "array"
+    },
+    "source_references": {
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "minItems": 1,
+      "title": "Source References",
+      "type": "array"
+    },
+    "generation": {
+      "$ref": "#/$defs/GenerationMetadata"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "authors",
+    "published_at",
+    "publication",
+    "original_url",
+    "visibility",
+    "sections",
+    "key_findings",
+    "important_numbers",
+    "limitations",
+    "summary_variants",
+    "source_references",
+    "generation"
+  ],
+  "title": "Document",
+  "type": "object"
+}

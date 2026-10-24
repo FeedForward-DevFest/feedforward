@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GenerationMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "manual",
+            "ollama",
+            "gemini"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "generated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generated At"
+        },
+        "is_fixture": {
+          "title": "Is Fixture",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "generated_at",
+        "is_fixture"
+      ],
+      "title": "GenerationMetadata",
+      "type": "object"
+    },
+    "LearningContent": {
+      "additionalProperties": false,
+      "properties": {
+        "objectives": {
+          "items": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "enduring_relevance": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Enduring Relevance"
+        },
+        "historical_caveat": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Historical Caveat"
+        }
+      },
+      "required": [
+        "objectives",
+        "enduring_relevance",
+        "historical_caveat"
+      ],
+      "title": "LearningContent",
+      "type": "object"
+    },
+    "Post": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "headline": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Headline",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "topic_ids": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Topic Ids",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "published_at": {
+          "format": "date",
+          "title": "Published At",
+          "type": "string"
+        },
+        "difficulty": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "latest",
+            "timeless"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "reading_time_minutes": {
+          "maximum": 240,
+          "minimum": 1,
+          "title": "Reading Time Minutes",
+          "type": "integer"
+        },
+        "learning_content": {
+          "$ref": "#/$defs/LearningContent"
+        },
+        "visual": {
+          "$ref": "#/$defs/Visual"
+        },
+        "document_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "generation": {
+          "$ref": "#/$defs/GenerationMetadata"
+        }
+      },
+      "required": [
+        "id",
+        "headline",
+        "summary",
+        "topic_ids",
+        "source_ids",
+        "sources",
+        "published_at",
+        "difficulty",
+        "mode",
+        "reading_time_minutes",
+        "learning_content",
+        "visual",
+        "document_id",
+        "generation"
+      ],
+      "title": "Post",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "url",
+        "locator"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "Visual": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "illustration",
+            "image"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "kind",
+        "alt",
+        "url"
+      ],
+      "title": "Visual",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "query": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Post"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "limit": {
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "query",
+    "items",
+    "total",
+    "limit",
+    "offset",
+    "next_offset"
+  ],
+  "title": "SearchResponse",
+  "type": "object"
+}

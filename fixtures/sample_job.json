@@ -1,0 +1,12 @@
+{
+  "job_id": "job-example",
+  "input_type": "topic",
+  "input_reference": "attention",
+  "state": "queued",
+  "stage": "queued",
+  "created_at": "2026-10-24T18:00:00Z",
+  "started_at": null,
+  "completed_at": null,
+  "error": null,
+  "result_id": null
+}

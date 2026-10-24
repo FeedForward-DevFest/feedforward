@@ -1,0 +1,31 @@
+{
+  "document_id": "doc-attention",
+  "cards": [
+    {
+      "id": "card-attention",
+      "question": "Which mechanism is central to the Transformer?",
+      "answer": "Attention.",
+      "explanation": null,
+      "related_concept_ids": [
+        "attention"
+      ],
+      "source_references": [
+        "attention-paper"
+      ]
+    }
+  ],
+  "source_references": [
+    {
+      "source_id": "attention-paper",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "locator": "Abstract; source checked 2026-10-24"
+    }
+  ],
+  "generation": {
+    "provider": "manual",
+    "model": null,
+    "generated_at": null,
+    "is_fixture": true
+  }
+}

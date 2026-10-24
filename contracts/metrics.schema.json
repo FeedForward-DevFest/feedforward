@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "collected_at": {
+      "format": "date-time",
+      "title": "Collected At",
+      "type": "string"
+    },
+    "window_started_at": {
+      "format": "date-time",
+      "title": "Window Started At",
+      "type": "string"
+    },
+    "sources_fetched": {
+      "minimum": 0,
+      "title": "Sources Fetched",
+      "type": "integer"
+    },
+    "processing_jobs": {
+      "minimum": 0,
+      "title": "Processing Jobs",
+      "type": "integer"
+    },
+    "job_success_rate": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Job Success Rate"
+    },
+    "failed_jobs": {
+      "minimum": 0,
+      "title": "Failed Jobs",
+      "type": "integer"
+    },
+    "average_generation_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Average Generation Ms"
+    },
+    "average_feed_latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Average Feed Latency Ms"
+    },
+    "validation_failures": {
+      "minimum": 0,
+      "title": "Validation Failures",
+      "type": "integer"
+    },
+    "api_errors": {
+      "minimum": 0,
+      "title": "Api Errors",
+      "type": "integer"
+    },
+    "documents_processed": {
+      "minimum": 0,
+      "title": "Documents Processed",
+      "type": "integer"
+    },
+    "model_usage": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Usage"
+    }
+  },
+  "required": [
+    "collected_at",
+    "window_started_at",
+    "sources_fetched",
+    "processing_jobs",
+    "job_success_rate",
+    "failed_jobs",
+    "average_generation_ms",
+    "average_feed_latency_ms",
+    "validation_failures",
+    "api_errors",
+    "documents_processed",
+    "model_usage"
+  ],
+  "title": "MetricsResponse",
+  "type": "object"
+}
