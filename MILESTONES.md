@@ -57,12 +57,12 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M5 — Contextual Chat and Revision
 
-**Owner:** AI + graph / interactive learning. **Dependencies:** M3, M4 and document access. **Status: TODO**
+**Owner:** AI + graph / interactive learning. **Dependencies:** M3, M4 and document access. **Status: BLOCKED** (implementation verified; live Gemma acceptance awaits model download).
 
-- [ ] Source-grounded document/node chat with neighboring context, evidence and uncertainty.
-- [ ] Flashcards, four-option MCQs, answer explanations and results.
+- [x] Source-grounded document/node chat with neighboring context, validated quotations and explicit uncertainty; provider-double tests pass.
+- [x] Flashcards, four-option MCQs, answer explanations and results; Chromium exercises pass.
 
-**Acceptance:** Users can ask a contextual question and complete revision. **Verification:** Not run.
+**Acceptance:** Users can ask a contextual question and complete revision. **Verification:** 52 backend tests, type/contract checks, frontend build and map/revision/chat browser suites pass. Real browser session/proxy/provider-failure smoke passes. Real Gemma answers remain blocked by blob-storage proxy 403; see docs/chat-revision.md.
 
 ## M6 — Integration and Observability
 

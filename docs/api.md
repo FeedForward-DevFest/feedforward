@@ -18,6 +18,7 @@ Canonical models: `backend/app/models/contracts.py`. `contracts/*.schema.json` a
 | GET /api/documents/{document_id}/graph | owner-scoped generated artifact | Graph, 200 |
 | GET /api/documents/{document_id}/flashcards | owner-scoped generated artifact | Flashcards, 200 |
 | GET /api/documents/{document_id}/quiz | owner-scoped generated artifact | Quiz, 200 |
+| POST /api/chat | document ID, question, optional node ID, level; session and Origin required | ChatResponse, 200; 422 invalid node; 429 rate/concurrency limit; 502 invalid evidence; 503 model unavailable |
 
 Feed filters by exact topic ID and mode, sorts by publication date descending then ID descending, and paginates after filtering. `total` counts matching records before slicing. `next_offset` is null at the end; out-of-range offsets/unknown topics yield an empty list. Feed returns public editorial fixtures only, with `data_mode=fixtures`. Startup validates all served records; health implies successful fixture loading, not readiness of any future model or cloud service.
 
@@ -27,7 +28,6 @@ Invalid parameters return 422 with `ErrorResponse`: `{"error":{"code":"invalid_r
 
 | Route | Request | Success response | Target |
 | --- | --- | --- | --- |
-| POST /api/chat | ChatRequest: document_id, question, optional selected_node_id, level | ChatResponse, 200 | M5 |
 | GET /api/documents/{document_id}/related | document ID | RelatedResponse, 200 | M6 |
 | GET /api/admin/metrics | admin bearer token | MetricsResponse, 200 | M6 |
 
@@ -35,7 +35,7 @@ Search returns existing matching public content first, with no implicit retrieva
 
 IDs are lowercase alphanumeric, hyphen or underscore, 1–80 characters, starting alphanumeric. Document IDs stay stable across learning artifacts. Dates use YYYY-MM-DD; job timestamps must be timezone-aware RFC 3339 in chronological order. Job transitions: queued → running → succeeded|failed. Active stages are retrieval/extraction/generation/validation; success requires result_id and completion time; failure requires a safe error code/message. `result_id` identifies the normalized document. Retry creates a new job. Store owner/session and internal diagnostics privately, outside Job responses.
 
-Future private access: server-issued signed HttpOnly Secure SameSite session cookie `ff_session` (guest sessions allowed), or verified account credentials when added. Uploads and jobs require ownership. Public curated documents allow unauthenticated reads; private documents and **all** graph/revision/related/chat child operations verify ownership and return 404 for missing or unauthorized documents. Never put private uploads in the feed. State-changing cookie-authenticated routes must validate origin/CSRF and apply size/rate limits before enabling them. Admin metrics require a verified Firebase bearer ID token with an admin claim; missing/invalid token = 401, insufficient role = 403. Deny by default. M0 exposes no admin metrics.
+Private access uses the signed HttpOnly Secure SameSite session cookie `ff_session`. Uploads and jobs require ownership. Public curated documents allow unauthenticated reads; private documents and generated artifacts verify ownership and return 404 for missing or unauthorized documents. Chat requires a session even for public documents. See chat-revision.md for retrieval, limits and evidence validation. Never put private uploads in the feed. Admin authentication and metrics remain unimplemented.
 
 Upload errors: 413 over limit, 415 unsupported type/signature, 422 invalid/encrypted/empty/scanned PDF. Async extraction failures appear in Job.error; no public filesystem paths. No OCR commitment. Chat retrieves selected-node neighbors and supporting excerpts on the server; do not trust client-supplied context. Unknown node for the document is 422. Answer includes evidence_status, citations, and actual model identity, acknowledging insufficient evidence.
 

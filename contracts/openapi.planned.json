@@ -958,8 +958,8 @@
     },
     "/api/chat": {
       "post": {
-        "summary": "PLANNED: ChatResponse",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: ChatResponse",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",

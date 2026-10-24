@@ -1,0 +1,16 @@
+.chat-panel, .revision { margin: 30px 0; padding: 24px; background: #f3f5ef; border-radius: 16px; overflow-wrap: anywhere; }
+.chat-panel label { display: block; margin: 12px 0; }
+.chat-panel textarea { display: block; width: 100%; min-height: 100px; box-sizing: border-box; padding: 12px; font: inherit; border-radius: 8px; border: 1px solid #8eaa98; }
+.chat-panel select { margin-left: 12px; padding: 8px; max-width: 100%; }
+.chat-panel button, .revision button { border: 1px solid #8eaa98; border-radius: 8px; padding: 10px 14px; background: #235e45; color: white; cursor: pointer; font: inherit; }
+.chat-panel button:disabled, .revision button:disabled { opacity: .5; cursor: default; }
+.chat-panel :focus-visible, .revision :focus-visible { outline: 3px solid #30805c; outline-offset: 3px; }
+.chat-answer { border-top: 1px solid #9db4a4; margin-top: 24px; }
+.answer-text { white-space: pre-wrap; }
+.chat-panel a, .revision a { display: block; margin: 10px 0; }
+.revision-controls { display: flex; gap: 10px; margin: 16px 0 32px; flex-wrap: wrap; }
+.revision fieldset { margin: 16px 0; padding: 16px; border: 1px solid #9db4a4; border-radius: 10px; min-width: 0; }
+.revision fieldset label { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; cursor: pointer; }
+.revision input[type=radio] { flex-shrink: 0; }
+.quiz-explanation { margin-top: 12px; }
+@media(max-width: 600px) { .chat-panel, .revision { padding: 16px; } }

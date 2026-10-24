@@ -34,7 +34,7 @@ def origin_check(request):
 @router.post('/api/session')
 def session(request: Request, response: Response):
     origin_check(request)
-    token = signer.dumps(secrets.token_hex(32))
+    token = signer.dumps(optional_owner(request) or secrets.token_hex(32))
     response.set_cookie('ff_session', token, httponly=True, secure=True, samesite='strict', max_age=86400)
     response.headers['Cache-Control'] = 'no-store'
     return {'expires_in': 86400}

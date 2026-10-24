@@ -5,6 +5,7 @@ import type { Document, Graph } from '../types/contracts';
 import { fetchGraph } from '../services/api';
 import example from '../../../fixtures/sample_graph.json';
 import './knowledge-map.css';
+import ChatPanel from './ChatPanel';
 
 // Validate the relationships at the UI boundary as well as on the server.
 export function validGraph(value: unknown, document: Document): value is Graph {
@@ -29,7 +30,6 @@ export default function KnowledgeMap({ document }: { document: Document }) {
   const [attempt, setAttempt] = useState(0);
   const [question, setQuestion] = useState('');
   const [showQuestion, setShowQuestion] = useState(false);
-  const [copied, setCopied] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     setState({ status: 'loading' }); setSelected(null); setShowQuestion(false);
@@ -59,7 +59,7 @@ export default function KnowledgeMap({ document }: { document: Document }) {
     label: e.relationship_type, markerEnd: { type: MarkerType.ArrowClosed },
     style: { stroke: links.includes(e) ? '#23634b' : '#9baba2', strokeWidth: links.includes(e) ? 3 : 1.5 },
   })) ?? [];
-  function select(id: string) { setSelected(id); setShowQuestion(false); setCopied(false); }
+  function select(id: string) { setSelected(id); setShowQuestion(false); }
   function citations(ids: string[]) { return document.source_references.filter(s => ids.includes(s.source_id)).map(s => <a key={s.source_id} href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗ <small>{s.locator}</small></a>); }
   return <section className="knowledge-map reader-section" aria-labelledby="map-heading">
     <h2 id="map-heading">Connect the ideas</h2>
@@ -82,8 +82,8 @@ export default function KnowledgeMap({ document }: { document: Document }) {
               const other = graph.nodes.find(n => n.node_id === (e.source_node_id === selected ? e.target_node_id : e.source_node_id))!;
               return <li key={e.edge_id}><button onClick={() => select(other.node_id)}>{other.label}</button><p>{e.relationship_explanation}</p>{citations(e.source_references)}</li>;
             })}</ul>}
-            <button className="map-question" onClick={() => { setQuestion(`How does ${active.label} relate to ${links.length ? graph.nodes.find(n => n.node_id !== selected && neighbors.has(n.node_id))?.label : document.title}?`); setShowQuestion(true); setCopied(false); }}>Ask about this concept</button>
-            {showQuestion && <div className="question-draft"><label>Study question<textarea value={question} onChange={e => { setQuestion(e.target.value); setCopied(false); }} maxLength={2000}/></label><p>AI answers are coming in the chat milestone. Save this question and use the cited sources to investigate it.</p><button disabled={!question.trim()} onClick={async () => { try { await navigator.clipboard.writeText(question); setCopied(true); } catch { setCopied(false); } }}>{copied ? 'Copied' : 'Copy question'}</button></div>}
+            <button className="map-question" onClick={() => { setQuestion(`How does ${active.label} relate to ${links.length ? graph.nodes.find(n => n.node_id !== selected && neighbors.has(n.node_id))?.label : document.title}?`); setShowQuestion(true); }}>Ask about this concept</button>
+            {showQuestion && <ChatPanel key={active.node_id} document={document} nodeId={active.node_id} initialQuestion={question}/>}
           </>}
         </div>
       </div>

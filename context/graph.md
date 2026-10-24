@@ -1,5 +1,7 @@
 # Graph / interactive learning workstream
 
+M5 replaces question-copy drafts with ChatPanel for node questions, plus reader document questions and Revision flashcard/quiz UI. Test with `npm --prefix frontend run test:learning` and `test:map`, setting CHROMIUM_PATH if needed. UI answers in these suites are intercepted; revision sample remains explicitly manual. See docs/chat-revision.md for current limits.
+
 M4 completed: `frontend/src/components/KnowledgeMap.tsx` adapts existing Graph contracts to React Flow. Reader mounts it per document. Loads owner-scoped generated graph first; only the public Attention sample falls back to the imported, manual fixture. Other articles show source notes and retry. Validates node/edge/source identities before rendering. Concept list provides keyboard access; node/neighbor selection, tooltips, relationship explanations, citations and editable/copyable question drafts work. Chat answers remain M5.
 
 Verification: `CHROMIUM_PATH=/usr/bin/chromium npm --prefix frontend run test:map` with Vite running passes. Generated responses are intercepted in this UI suite; no real model inference is claimed. Build and 45 backend tests pass.

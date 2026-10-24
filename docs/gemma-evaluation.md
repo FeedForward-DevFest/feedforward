@@ -1,5 +1,11 @@
 # Gemma M3 evaluation
 
+M5 update: checksum-verified Ollama 0.40.11 now runs from
+`/workspace/.tools/ollama-current/bin/ollama` on port 11435 in this instance.
+The registry responds, but its model blob redirect host returns proxy 403. See
+chat-revision.md for the exact host, updated saved environment setup and remaining
+live-inference checks. The original M3 attempt below is retained as historical evidence.
+
 The M3 default is Ollama `gemma3:1b`, selected for this CPU-only machine (5
 Xeon cores, 33 GiB RAM). Ollama 0.12.7 was downloaded from its GitHub release
 and verified against the release's SHA-256 file. The server detected CPU-only

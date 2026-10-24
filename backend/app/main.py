@@ -32,6 +32,8 @@ app.add_middleware(CORSMiddleware, allow_origins=[s.strip() for s in os.getenv("
 app.include_router(router)
 from app.api.ingestion import router as ingestion_router
 app.include_router(ingestion_router)
+from app.api.chat import router as chat_router
+app.include_router(chat_router)
 
 def error_response(request: Request, status: int, code: str, message: str):
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}, "request_id": getattr(request.state, "request_id", "unavailable")})

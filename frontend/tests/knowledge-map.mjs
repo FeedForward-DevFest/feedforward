@@ -24,8 +24,8 @@ try {
   assert.equal(await page.locator('.concept-detail h3').textContent(), 'Attention');
   assert.equal(await page.locator('.concept-detail a').first().getAttribute('href'), paper.original_url);
   await page.getByRole('button', { name: 'Ask about this concept' }).click();
-  assert.match(await page.getByLabel('Study question').inputValue(), /Attention/);
-  await page.getByText('AI answers are coming', { exact: false }).waitFor();
+  assert.match(await page.getByRole('region', { name: 'Concept question' }).getByLabel('Study question').inputValue(), /Attention/);
+  await page.getByRole('button', { name: 'Ask question', exact: true }).first().waitFor();
   graph = { ...fixture, generation: { provider: 'ollama', model: 'gemma3:1b', generated_at: '2026-10-24T00:00:00Z', is_fixture: false } };
   await page.reload();
   await page.getByText('AI-generated map ·', { exact: false }).waitFor();

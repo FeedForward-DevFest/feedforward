@@ -5,6 +5,10 @@ See [docs/HANDOFF.md](docs/HANDOFF.md) for the current concise status, commands,
 M1 feed and reader implemented and verified locally. Nine source-backed curated posts; official publisher links; public-only document API. No live ingestion or runtime AI generation. M0 fix: `3f58cee`. Resolve the M1 checkpoint with `git log -1 --format=%H -- docs/HANDOFF.md`. Remote publication remains pending authentication.
 # M2 implementation update
 
+## M5 implementation checkpoint
+
+Chat endpoint and reader/node questions, flashcard navigation, scored quizzes and explanations are implemented. 52 backend tests, both Chromium suites, contracts/types and build pass. Live browser session/proxy reaches the endpoint and displays the missing-model error. Ollama upgraded to checksum-verified 0.40.11; download now reaches the registry but its blob redirect host returns proxy 403. Exact egress addition and updated runtime setup saved in environment draft. M5 live acceptance remains blocked; docs/chat-revision.md has reproduction steps.
+
 ## M4 verified
 
 Reader now includes a React Flow knowledge map, selected concept/neighbor highlighting, definitions, relationship explanations, source citations and a study-question draft action. Public Attention fixture provides the labeled manual fallback; other articles show readable source notes when no graph exists. M5 chat answers remain deferred. Browser suite: `CHROMIUM_PATH=/usr/bin/chromium npm --prefix frontend run test:map` with dev servers running. All browser scenarios, 45 backend tests, contracts/types and build pass. Real Gemma generation remains blocked separately.

@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Sprout, Search } from "lucide-react"
 import { fetchFeed, fetchDocument } from "./services/api";
 import type { Document, FeedResponse, Post } from "./types/contracts";
 import KnowledgeMap from './components/KnowledgeMap';
+import ChatPanel from './components/ChatPanel';
+import Revision from './components/Revision';
 
 type FeedState = { status: "loading" } | { status: "error" } | { status: "ready"; feed: FeedResponse };
 type ReaderState = { status: "loading" } | { status: "error" } | { status: "ready"; document: Document };
@@ -77,6 +79,8 @@ export default function App() {
           {reader.document.sections.map(section => <section className="reader-section" key={section.section_id}><h2>{section.heading}</h2><p>{section.text}</p><div className="citations">{section.source_references.map(id => <a key={id} href={"#source-" + id} onClick={e => { e.preventDefault(); document.getElementById("source-" + id)?.scrollIntoView({ behavior: "smooth" }); }}>Source ↗</a>)}</div></section>)}
           {!!reader.document.key_findings.length && <section className="reader-section"><h2>Key findings</h2><ul>{reader.document.key_findings.map(f => <li key={f.statement}>{f.statement}</li>)}</ul></section>}
           <KnowledgeMap key={reader.document.id} document={reader.document}/>
+          <ChatPanel key={'chat-'+reader.document.id} document={reader.document}/>
+          <Revision key={'revision-'+reader.document.id} document={reader.document}/>
           <section className="reader-section limitations"><h2>Keep in mind</h2><ul>{reader.document.limitations.map(l => <li key={l}>{l}</li>)}</ul></section>
           <section className="reader-section"><h2>Go to the source</h2><p>Read the original publication for its full evidence and context.</p>{reader.document.source_references.map(s => <article className="source-card" id={"source-" + s.source_id} key={s.source_id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} <ArrowUpRight size={16}/></a><small>{host(s.url)} · {s.locator}</small></article>)}</section>
         </>}

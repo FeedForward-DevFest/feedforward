@@ -58,7 +58,7 @@ for suffix, model in [("", c.Document), ("/graph", c.Graph), ("/flashcards", c.F
 route("/api/documents/upload", "post", c.Job, status="202", auth="session", body={"required":True, "content":{"multipart/form-data":{"schema":{"type":"object", "additionalProperties":False, "required":["file"], "properties":{"file":{"type":"string", "format":"binary", "description":"PDF only, max 10 MiB; validate signature and extraction server-side. Private to session."}}}}}})
 route("/api/documents/{document_id}/generate", "post", c.Job, status="202", auth="session",
       parameters=[param("document_id", identifier, "path", True), param("level", {"type":"string", "enum":["beginner","intermediate","advanced"], "default":"beginner"})])
-route("/api/chat", "post", c.ChatResponse, body=json_body(c.ChatRequest), auth="session")
+route("/api/chat", "post", c.ChatResponse, implemented=True, body=json_body(c.ChatRequest), auth="session")
 route("/api/admin/metrics", "get", c.MetricsResponse, auth="adminBearer")
 for implemented_path in ['/api/topics/search', '/api/topics/generate', '/api/jobs/{job_id}', '/api/documents/upload', '/api/documents/{document_id}/generate', '/api/documents/{document_id}/graph', '/api/documents/{document_id}/flashcards', '/api/documents/{document_id}/quiz']:
     for operation in paths[implemented_path].values():

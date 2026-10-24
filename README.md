@@ -47,8 +47,10 @@ Windows: use `py -m venv backend/.venv` and replace `backend/.venv/bin/python` w
 
 M4 adds the knowledge map to the article reader. Open the Attention Is All You Need
 article in Timeless to explore the manual sample map. Select a concept to see its
-definition, neighbors and citations, or draft a study question. AI answers are
-planned for M5. Owner-scoped generated graphs are used when available; other
+definition, neighbors and citations, or ask a contextual question. M5 adds article
+questions, flashcard reveal/navigation and scored quizzes. AI answers require a
+running Ollama model; missing models display an explicit error. See docs/chat-revision.md.
+Owner-scoped generated graphs are used when available; other
 articles show source notes when no map exists.
 
 With the frontend dev server running, run the browser checks:
