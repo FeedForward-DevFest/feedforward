@@ -18,7 +18,7 @@ class SourceReference(Contract):
     locator: Text
 
 class GenerationMetadata(Contract):
-    provider: Literal["manual", "ollama", "gemini"]
+    provider: Literal["manual", "ollama", "gemini", "navigator"]
     model: str | None
     generated_at: datetime | None
     is_fixture: bool

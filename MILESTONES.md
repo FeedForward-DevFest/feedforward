@@ -66,12 +66,17 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M6 — Integration and Observability
 
-**Owner:** All. **Dependencies:** M1–M5. **Status: TODO**
+**Owner:** All. **Dependencies:** M1–M5. **Status: IN_PROGRESS** (implementation complete; live/browser acceptance pending).
 
-- [ ] End-to-end learning journey, errors, verified related-source bundle and NotebookLM handoff.
-- [ ] Actual pipeline metrics, protected admin dashboard, integration tests.
+- [x] Connect PDF/arXiv import, job polling, generation, reader, map, chat and revision; show recoverable errors.
+- [x] Source-catalog bundle and manual NotebookLM handoff; exclude private upload placeholder links.
+- [x] Actual pipeline/request/model metrics, deny-by-default admin API and dashboard.
+- [x] UF NaviGator Gemma 4 provider adapter with explicit model provenance and contract regeneration.
+- [x] API integration tests, backend suite, contract/type checks and frontend build.
+- [ ] Run browser suites against local servers (server-launch approval declined in this session).
+- [ ] Verify real Gemma generation/chat and live arXiv import (Toolkit credentials not supplied; user requested live verification remain pending).
 
-**Acceptance:** Complete user flow works without blocking failures in the test environment. **Verification:** Not run.
+**Acceptance:** Complete user flow works without blocking failures in the test environment. **Verification:** 62 backend tests pass, including upload → generation → cited node chat → revision → metrics with simulated external inference; 17 contract checks, generated types and production build pass. Browser integration suite added but not run. No live model or arXiv acceptance claimed. See docs/integration.md.
 
 ## M7 — Demo and Submission
 

@@ -5,6 +5,9 @@ import type { Document, FeedResponse, Post } from "./types/contracts";
 import KnowledgeMap from './components/KnowledgeMap';
 import ChatPanel from './components/ChatPanel';
 import Revision from './components/Revision';
+import Processing from './components/Processing';
+import DeepDive from './components/DeepDive';
+import AdminMetrics from './components/AdminMetrics';
 
 type FeedState = { status: "loading" } | { status: "error" } | { status: "ready"; feed: FeedResponse };
 type ReaderState = { status: "loading" } | { status: "error" } | { status: "ready"; document: Document };
@@ -19,13 +22,14 @@ export default function App() {
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<FeedState>({ status: "loading" });
   const [documentId, setDocumentId] = useState(routeId);
+  const [admin, setAdmin] = useState(window.location.hash === '#admin');
   const [reader, setReader] = useState<ReaderState>({ status: "loading" });
   const [readerAttempt, setReaderAttempt] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastPost = useRef<string | null>(null);
   const feedScroll = useRef(0);
   useEffect(() => {
-    const sync = () => setDocumentId(routeId());
+    const sync = () => { setDocumentId(routeId()); setAdmin(window.location.hash === '#admin'); };
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
@@ -66,7 +70,7 @@ export default function App() {
   return <div className="shell">
     <header><a className="brand" href="#" onClick={() => setDocumentId(null)} aria-label="FeedForward home"><span className="brand-icon"><Sprout size={24}/></span>feedforward<span className="brand-dot">.</span></a><span className="phase">FOLLOW YOUR CURIOSITY</span></header>
     <main>
-      {documentId ? <section className="reader" aria-busy={reader.status === "loading"}>
+      {admin ? <AdminMetrics/> : documentId ? <section className="reader" aria-busy={reader.status === "loading"}>
         <a className="back-link" href="#"><ArrowLeft size={18}/> Back to the feed</a>
         {reader.status === "loading" && <p role="status" className="notice">Opening your next idea…</p>}
         {reader.status === "error" && <div role="alert" className="notice"><p>This article could not be opened. It may be unavailable.</p><button className="retry" onClick={() => setReaderAttempt(n => n + 1)}>Try again</button></div>}
@@ -75,17 +79,20 @@ export default function App() {
           <h1 ref={heading} tabIndex={-1}>{reader.document.title}</h1>
           <p className="reader-meta">{reader.document.authors.join(", ")} · Reference date {date(reader.document.published_at)}</p>
           <p className="fixture-note">{reader.document.generation.provider === 'manual' ? 'Curated learning notes · Editorial content, not live AI generation.' : `AI-assisted learning notes · ${reader.document.generation.provider} / ${reader.document.generation.model}.`} Source details and limitations below.</p>
-          {reader.document.summary_variants.map(summary => <section className="reader-section" key={summary.level}><h2>{summary.level} overview</h2><p>{summary.tldr}</p><h3>Why it matters</h3><p>{summary.why_it_matters}</p></section>)}
+          {reader.document.summary_variants.map(summary => <section className="reader-section" key={summary.level}><h2>{summary.level} overview</h2><p>{summary.tldr}</p><h3>The problem</h3><p>{summary.problem}</p><h3>How it works</h3><p>{summary.methodology}</p><h3>Contributions</h3><ul>{summary.contributions.map(c => <li key={c}>{c}</li>)}</ul><h3>Key terms</h3><dl>{summary.terminology.map(t => <div key={t.term}><dt><strong>{t.term}</strong></dt><dd>{t.definition}</dd></div>)}</dl>{summary.datasets_and_benchmarks.length > 0 && <><h3>Datasets and benchmarks</h3><ul>{summary.datasets_and_benchmarks.map(b => <li key={b}>{b}</li>)}</ul></>}<h3>Limitations</h3><ul>{summary.limitations.map(l => <li key={l}>{l}</li>)}</ul><h3>Why it matters</h3><p>{summary.why_it_matters}</p></section>)}
           {reader.document.sections.map(section => <section className="reader-section" key={section.section_id}><h2>{section.heading}</h2><p>{section.text}</p><div className="citations">{section.source_references.map(id => <a key={id} href={"#source-" + id} onClick={e => { e.preventDefault(); document.getElementById("source-" + id)?.scrollIntoView({ behavior: "smooth" }); }}>Source ↗</a>)}</div></section>)}
           {!!reader.document.key_findings.length && <section className="reader-section"><h2>Key findings</h2><ul>{reader.document.key_findings.map(f => <li key={f.statement}>{f.statement}</li>)}</ul></section>}
-          <KnowledgeMap key={reader.document.id} document={reader.document}/>
+          <Processing key={'processing-'+reader.document.id} documentId={reader.document.id} onComplete={() => setReaderAttempt(n => n + 1)}/>
+          <KnowledgeMap key={reader.document.id+'-'+readerAttempt} document={reader.document}/>
           <ChatPanel key={'chat-'+reader.document.id} document={reader.document}/>
           <Revision key={'revision-'+reader.document.id} document={reader.document}/>
+          <DeepDive document={reader.document}/>
           <section className="reader-section limitations"><h2>Keep in mind</h2><ul>{reader.document.limitations.map(l => <li key={l}>{l}</li>)}</ul></section>
           <section className="reader-section"><h2>Go to the source</h2><p>Read the original publication for its full evidence and context.</p>{reader.document.source_references.map(s => <article className="source-card" id={"source-" + s.source_id} key={s.source_id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} <ArrowUpRight size={16}/></a><small>{host(s.url)} · {s.locator}</small></article>)}</section>
         </>}
       </section> : <>
         <section className="intro"><p className="eyebrow">BIG IDEAS. SMALL DAILY DISCOVERIES.</p><h1>Feed your<br/><span>curiosity.</span></h1><p className="intro-copy">From distant worlds to everyday science.<br/>Understand something new, one idea at a time.</p><div className="intro-badge"><BookOpen size={24}/><span>Real sources.<br/><strong>Room to explore.</strong></span></div></section>
+        <Processing onComplete={id => { window.location.hash = 'document=' + encodeURIComponent(id); }}/>
         <section className="feed-section" aria-labelledby="feed-title">
           <div className="feed-heading"><h2 id="feed-title">Your next rabbit hole <span>↗</span></h2><div className="switcher" aria-label="Feed mode">{(["latest","timeless"] as const).map(m => <button key={m} aria-pressed={mode === m} onClick={() => {setMode(m); setTopic("");}}>{m === "latest" ? "Latest" : "Timeless"}</button>)}</div></div>
           <p className="fixture-note">Curated collection · Latest sorts by reference date; no automatic refresh. Editorial notes link to original sources.</p>
@@ -100,6 +107,6 @@ export default function App() {
           </div>
         </section>
       </>}
-    </main><footer><span>FeedForward · Discover. Understand. Remember.</span><span>Built for curious minds.</span></footer>
+    </main><footer><span>FeedForward · Discover. Understand. Remember.</span><a href="#admin">Operations</a><span>Built for curious minds.</span></footer>
   </div>;
 }

@@ -2,7 +2,13 @@
 
 **Discover. Understand. Remember.** Educational discovery for the GDG DevFest Education Path.
 
-M1: responsive React/Vite/TypeScript discovery feed and in-app reader, FastAPI public document API, nine curated posts, topic/text filters, shared schemas and validation tests. Sources include Google, NASA, Caltech, CERN, NOAA and arXiv. No live ingestion, runtime AI generation, upload, authentication, database, or deployment yet. New editorial notes are AI-assisted, source-checked snapshots with explicit caveats.
+M6 implementation: responsive discovery feed and reader, nine curated posts,
+private PDF/arXiv imports, generation controls with job progress, knowledge maps,
+cited chat, flashcards/quizzes, a manual NotebookLM source handoff and protected
+operations metrics. AI supports Ollama or UF NaviGator Gemma 4. Real model
+verification and browser acceptance remain pending; see [integration notes](docs/integration.md).
+The public feed remains curated. Private session data is memory-only; no
+database, Firebase login or deployment is implemented.
 
 ## Start here
 
@@ -91,4 +97,7 @@ docs/          API semantics, architecture, deployment plan
 .github/       Foundation CI workflow
 ```
 
-Firestore, Firebase Auth/Hosting, Cloud Run, React Flow, PyMuPDF, and Gemma providers are deferred to their milestones to avoid unused dependencies. See [MILESTONES.md](MILESTONES.md) for acceptance criteria and ownership. The repository is private; teammates need collaborator or organization access before cloning.
+React Flow, PyMuPDF and model providers are implemented. Firestore, Firebase
+Auth/Hosting and Cloud Run remain deferred. See [MILESTONES.md](MILESTONES.md)
+for acceptance criteria and ownership. The repository is private; teammates
+need collaborator or organization access before cloning.

@@ -70,7 +70,8 @@
           "enum": [
             "manual",
             "ollama",
-            "gemini"
+            "gemini",
+            "navigator"
           ],
           "title": "Provider",
           "type": "string"

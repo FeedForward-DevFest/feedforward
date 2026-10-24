@@ -11,7 +11,7 @@ document = Document.model_validate_json((ROOT/'fixtures/sample_paper.json').read
 graph = Graph.model_validate_json((ROOT/'fixtures/sample_graph.json').read_text())
 started = perf_counter()
 answer = answer_question(document, 'What mechanism replaces recurrence in the proposed architecture?', 'beginner', graph, 'attention')
-assert answer.generation.provider == 'ollama'
+assert answer.generation.provider in ('ollama', 'navigator')
 assert answer.source_references and answer.evidence_status in ('supported', 'partial')
 print(json.dumps({'model': answer.generation.model, 'provider': answer.generation.provider,
                   'evidence_status': answer.evidence_status, 'citations': len(answer.source_references),

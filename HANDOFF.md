@@ -1,5 +1,17 @@
 # Verified handoff
 
+## M6 integration checkpoint (current)
+
+See [docs/integration.md](docs/integration.md) and [context/integration.md](context/integration.md).
+M6 connects imports, job progress and generation to the reader, adds a manual
+NotebookLM source handoff and protected operations metrics, and supports UF
+NaviGator Gemma 4 through the provider boundary. 62 backend tests, 17 contract
+checks, generated type checks and production build pass. External inference is
+simulated in integration tests. Browser suites were not run because local
+server launch approval was declined. Live Gemma evaluation remains pending by
+user choice; live arXiv retrieval is also unverified. M6 is IN_PROGRESS until
+those acceptance checks run. Earlier notes below are historical checkpoints.
+
 See [docs/HANDOFF.md](docs/HANDOFF.md) for the current concise status, commands, known issues, changed files and next tasks.
 
 M1 feed and reader implemented and verified locally. Nine source-backed curated posts; official publisher links; public-only document API. No live ingestion or runtime AI generation. M0 fix: `3f58cee`. Resolve the M1 checkpoint with `git log -1 --format=%H -- docs/HANDOFF.md`. Remote publication remains pending authentication.

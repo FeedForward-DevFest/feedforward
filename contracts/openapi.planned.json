@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "FeedForward v1 contracts (includes unimplemented routes)",
+    "title": "FeedForward v1 contracts",
     "version": "0.1.0",
-    "description": "Design contract only. Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."
+    "description": "Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."
   },
   "paths": {
     "/health": {
@@ -685,8 +685,8 @@
     },
     "/api/documents/{document_id}/related": {
       "get": {
-        "summary": "PLANNED: RelatedResponse",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: RelatedResponse",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -1041,8 +1041,8 @@
     },
     "/api/admin/metrics": {
       "get": {
-        "summary": "PLANNED: MetricsResponse",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: MetricsResponse",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
@@ -1621,7 +1621,8 @@
             "enum": [
               "manual",
               "ollama",
-              "gemini"
+              "gemini",
+              "navigator"
             ],
             "title": "Provider",
             "type": "string"
@@ -2715,12 +2716,12 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "ff_session",
-        "description": "Future server-issued, signed HttpOnly session; not implemented in M0."
+        "description": "Server-issued signed HttpOnly session; private data is process-local."
       },
       "adminBearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Future verified Firebase ID token with admin custom claim. Deny by default."
+        "description": "Server-only ADMIN_METRICS_TOKEN, minimum 32 characters. Deny by default; Firebase auth is not implemented."
       }
     }
   }
