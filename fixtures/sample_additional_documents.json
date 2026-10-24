@@ -9,19 +9,384 @@
     "publication": "arXiv:2503.19786",
     "original_url": "https://arxiv.org/abs/2503.19786",
     "visibility": "public",
-    "sections": [],
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "Open models and practical deployment",
+        "text": "Google introduced Gemma 3 as a family of open models with multiple sizes. Its announcement describes text and image support and options for local and cloud deployment. Model size and available hardware affect which configuration is practical.",
+        "source_references": [
+          "gemma-official"
+        ]
+      }
+    ],
     "key_findings": [],
     "important_numbers": [],
     "limitations": [
-      "Metadata-only M0 fixture; full source processing has not run."
+      "AI-assisted editorial overview of the official announcement and report metadata. No inference or benchmark reproduction has run."
     ],
     "summary_variants": [],
     "source_references": [
+      {
+        "source_id": "gemma-official",
+        "title": "Google — Introducing Gemma 3",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+        "locator": "Official announcement March 12, 2025; checked 2026-10-24."
+      },
       {
         "source_id": "gemma3-report",
         "title": "Gemma 3 Technical Report",
         "url": "https://arxiv.org/abs/2503.19786",
         "locator": "Title and abstract; source checked 2026-10-24"
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-webb-carbon",
+    "title": "Reading a planet’s atmosphere in infrared",
+    "authors": [
+      "NASA Science"
+    ],
+    "published_at": "2025-03-17",
+    "publication": "NASA Science",
+    "original_url": "https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "Webb observations detect carbon dioxide in young giant exoplanets. Light can tell us about worlds we cannot visit.",
+        "source_references": [
+          "webb-carbon"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "Different molecules affect different wavelengths of light. Comparing those patterns gives astronomers evidence about atmospheric composition.",
+        "source_references": [
+          "webb-carbon"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "A molecular detection is evidence about chemistry, not evidence of life.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "webb-carbon",
+        "title": "NASA Science — Reading a planet’s atmosphere in infrared",
+        "url": "https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-webb-candidate",
+    "title": "How do you photograph a planet beside a star?",
+    "authors": [
+      "NASA JPL"
+    ],
+    "published_at": "2025-06-25",
+    "publication": "NASA JPL",
+    "original_url": "https://www.jpl.nasa.gov/news/likely-saturn-mass-planet-imaged-by-nasa-webb-is-lightest-ever-seen/",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "Webb found a faint infrared source near TWA 7 that may be a Saturn-mass planet.",
+        "source_references": [
+          "webb-candidate"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "Researchers suppressed the star’s glare with a coronagraph to reveal a faint nearby source. The observation illustrates why contrast matters as much as telescope sensitivity.",
+        "source_references": [
+          "webb-candidate"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "This is a planet candidate; the announcement requires confirmation.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "webb-candidate",
+        "title": "NASA JPL — How do you photograph a planet beside a star?",
+        "url": "https://www.jpl.nasa.gov/news/likely-saturn-mass-planet-imaged-by-nasa-webb-is-lightest-ever-seen/",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-brown-dwarfs",
+    "title": "The worlds between planets and stars",
+    "authors": [
+      "Caltech / NASA SPHEREx"
+    ],
+    "published_at": "2026-10-08",
+    "publication": "Caltech / NASA SPHEREx",
+    "original_url": "https://spherex.caltech.edu/news/nasa-s-spherex-telescope-sees-menagerie-of-brown-dwarfs",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "SPHEREx spectra reveal rich atmospheres in brown dwarfs, objects too small to sustain hydrogen fusion.",
+        "source_references": [
+          "brown-dwarfs"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "The study examined 37 nearby brown dwarfs. Their light carries molecular signatures including water and methane. Clouds affect the spectra, even among objects at similar temperatures.",
+        "source_references": [
+          "brown-dwarfs"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "Atmospheric models do not fully reproduce cloudy transitions.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "brown-dwarfs",
+        "title": "Caltech / NASA SPHEREx — The worlds between planets and stars",
+        "url": "https://spherex.caltech.edu/news/nasa-s-spherex-telescope-sees-menagerie-of-brown-dwarfs",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-galactic-ice",
+    "title": "Where does water hide before planets form?",
+    "authors": [
+      "Caltech / NASA SPHEREx"
+    ],
+    "published_at": "2026-04-15",
+    "publication": "Caltech / NASA SPHEREx",
+    "original_url": "https://spherex.caltech.edu/news/interstellar-glaciers-nasa-s-spherex-maps-vast-galactic-ice-regions",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "SPHEREx maps vast regions of interstellar ice inside clouds where new stars form.",
+        "source_references": [
+          "galactic-ice"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "Ice coats tiny dust grains in molecular clouds. Infrared observations reveal water and other frozen molecules across large regions, helping researchers study material available to future planetary systems.",
+        "source_references": [
+          "galactic-ice"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "Finding ingredients associated with life does not demonstrate life.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "galactic-ice",
+        "title": "Caltech / NASA SPHEREx — Where does water hide before planets form?",
+        "url": "https://spherex.caltech.edu/news/interstellar-glaciers-nasa-s-spherex-maps-vast-galactic-ice-regions",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-spherex",
+    "title": "One telescope, a map of the whole sky",
+    "authors": [
+      "Caltech IPAC"
+    ],
+    "published_at": "2025-03-11",
+    "publication": "Caltech IPAC",
+    "original_url": "https://www.ipac.caltech.edu/future/project/spherex",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "SPHEREx surveys the sky in near-infrared light to investigate galaxies, cosmic history, and interstellar ices.",
+        "source_references": [
+          "spherex"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "A survey makes systematic measurements across the sky. SPHEREx combines position and spectral information, producing data for many different research questions.",
+        "source_references": [
+          "spherex"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "The date is the mission launch date, not a publication date. This overview describes mission goals.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "spherex",
+        "title": "Caltech IPAC — One telescope, a map of the whole sky",
+        "url": "https://www.ipac.caltech.edu/future/project/spherex",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-higgs",
+    "title": "A field, a particle, and the question of mass",
+    "authors": [
+      "CERN"
+    ],
+    "published_at": "2012-07-04",
+    "publication": "CERN",
+    "original_url": "https://home.cern/science/physics/higgs-boson",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "The Higgs boson provides evidence for a field through which elementary particles acquire mass.",
+        "source_references": [
+          "higgs"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "The boson is an excitation of the Higgs field. It decays quickly, so physicists infer its presence from decay products and statistical patterns across many collisions.",
+        "source_references": [
+          "higgs"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "The date is the discovery announcement. Not all mass comes directly from the Higgs field.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "higgs",
+        "title": "CERN — A field, a particle, and the question of mass",
+        "url": "https://home.cern/science/physics/higgs-boson",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "doc-ocean",
+    "title": "What can ocean data tell us about acidification?",
+    "authors": [
+      "NOAA"
+    ],
+    "published_at": "2025-01-01",
+    "publication": "NOAA",
+    "original_url": "https://www.noaa.gov/office-education/data-in-the-classroom/ocean-acidification-for-teachers",
+    "visibility": "public",
+    "sections": [
+      {
+        "section_id": "overview",
+        "heading": "The idea",
+        "text": "Explore the connections between carbon dioxide, ocean pH, and marine chemistry with NOAA’s classroom resources.",
+        "source_references": [
+          "ocean"
+        ]
+      },
+      {
+        "section_id": "explanation",
+        "heading": "How to understand it",
+        "text": "NOAA’s module uses maps, graphs, and observations to connect carbon dioxide with pH and aragonite saturation. These measures answer different questions about ocean chemistry.",
+        "source_references": [
+          "ocean"
+        ]
+      }
+    ],
+    "key_findings": [],
+    "important_numbers": [],
+    "limitations": [
+      "The source gives January 2025 as its launch month; January 1 is a month-only placeholder. Observations do not represent every ocean location.",
+      "AI-assisted editorial overview; not a full-paper analysis or live model output."
+    ],
+    "summary_variants": [],
+    "source_references": [
+      {
+        "source_id": "ocean",
+        "title": "NOAA — What can ocean data tell us about acidification?",
+        "url": "https://www.noaa.gov/office-education/data-in-the-classroom/ocean-acidification-for-teachers",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
       }
     ],
     "generation": {

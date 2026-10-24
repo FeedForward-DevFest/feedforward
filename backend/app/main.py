@@ -10,17 +10,24 @@ from starlette.exceptions import HTTPException
 from app.api.feed import router
 from app.models.contracts import ErrorResponse
 from app.observability.logging import log_event
-from app.services.feed import load_posts
+from app.services.feed import load_posts, load_documents
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.posts = load_posts()  # Fail startup on corrupt fixtures; health then implies readiness.
+    app.state.documents = load_documents()
+    for post in app.state.posts:
+        document = app.state.documents.get(post.document_id)
+        if document is None or document.visibility != 'public':
+            raise ValueError('Feed posts must resolve to public documents')
+        if not set(post.source_ids).issubset({s.source_id for s in document.source_references}):
+            raise ValueError('Feed citations must resolve to document sources')
     log_event("startup", data_mode="fixtures", posts_loaded=len(app.state.posts))
     yield
 
 app = FastAPI(title="FeedForward API", version="0.1.0", lifespan=lifespan,
               responses={422: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
-              description="M0: health and seeded feed only. Planned routes: contracts/openapi.planned.json.")
+              description="Health, curated educational feed and public document reader. Planned routes: contracts/openapi.planned.json.")
 app.add_middleware(CORSMiddleware, allow_origins=[s.strip() for s in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if s.strip()], allow_methods=["GET"], allow_headers=["Content-Type"])
 app.include_router(router)
 

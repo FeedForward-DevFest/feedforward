@@ -63,9 +63,9 @@ def test_invalid_feed_parameters(client, query):
 
 def test_future_routes_are_not_advertised(client):
     paths = client.get('/openapi.json').json()['paths']
-    assert set(paths) == {'/health', '/api/health', '/api/feed'}
+    assert set(paths) == {'/health', '/api/health', '/api/feed', '/api/documents/{document_id}'}
     assert paths['/api/feed']['get']['responses']['422']['content']['application/json']['schema']['$ref'].endswith('/ErrorResponse')
-    for path in ['/api/admin/metrics', '/api/documents/doc-attention', '/api/jobs/job-example']:
+    for path in ['/api/admin/metrics', '/api/documents/missing', '/api/jobs/job-example']:
         response = client.get(path)
         assert response.status_code == 404
         validate_schema('error', response.json())
@@ -162,4 +162,29 @@ def test_planned_openapi_references_and_scope():
             for v in value: walk(v)
     walk(spec)
     assert spec['paths']['/api/admin/metrics']['get']['security'] == [{'adminBearer':[]}]
-    assert sum(op['x-implemented'] for methods in spec['paths'].values() for op in methods.values()) == 3
+    assert sum(op['x-implemented'] for methods in spec['paths'].values() for op in methods.values()) == 4
+
+def test_every_feed_post_opens_public_reader(client):
+    assert len(load_posts()) >= 9
+    domains = set()
+    for mode in ['latest', 'timeless']:
+        posts = client.get('/api/feed', params={'mode': mode}).json()['items']
+        assert len(posts) >= 3
+        for post in posts:
+            response = client.get('/api/documents/' + post['document_id'])
+            assert response.status_code == 200
+            validate_schema('document', response.json())
+            assert response.json()['sections']
+            domains.update(s['url'].split('/')[2] for s in post['sources'])
+    assert len(domains) >= 5
+
+def test_private_document_never_disclosed(client):
+    original = client.app.state.documents['doc-attention']
+    client.app.state.documents['doc-attention'] = original.model_copy(update={'visibility': 'private'})
+    response = client.get('/api/documents/doc-attention')
+    assert response.status_code == 404
+    assert response.json()['error'] == {'code': 'not_found', 'message': 'Route not found'}
+    assert original.title not in response.text
+
+def test_invalid_document_id(client):
+    assert client.get('/api/documents/BAD!').status_code == 422

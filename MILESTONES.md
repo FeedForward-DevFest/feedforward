@@ -19,12 +19,12 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M1 — Latest and Timeless Feed
 
-**Owner:** Frontend. **Dependencies:** M0; coordinate document read API with backend. **Status: TODO**
+**Owner:** Frontend. **Dependencies:** M0; coordinate document read API with backend. **Status: DONE** (local acceptance; publication blocked).
 
-- [ ] Responsive social-inspired cards, navigation, reader, source metadata, difficulty and dates.
-- [ ] Verify guests can browse both modes and open an educational post.
+- [x] Responsive social-inspired cards, navigation, reader, source metadata, difficulty and dates.
+- [x] Verify guests can browse both modes and open an educational post.
 
-**Acceptance:** Both feed modes and one reader function. **Verification:** Not run.
+**Acceptance:** Both feed modes and one reader function. **Verification:** 40 backend tests, build, contract/type checks and browser feed/reader/filter checks passed. Nine curated posts; no automatic ingestion. User explicitly assigned M1 despite pending M0 publication.
 
 ## M2 — Ingestion and PDF Upload
 

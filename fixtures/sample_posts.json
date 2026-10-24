@@ -8,9 +8,16 @@
       "language-models"
     ],
     "source_ids": [
+      "gemma-official",
       "gemma3-report"
     ],
     "sources": [
+      {
+        "source_id": "gemma-official",
+        "title": "Google — Introducing Gemma 3",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+        "locator": "Official announcement March 12, 2025; checked 2026-10-24."
+      },
       {
         "source_id": "gemma3-report",
         "title": "Gemma 3 Technical Report",
@@ -80,6 +87,312 @@
       "alt": "Overlapping green circles representing attention relationships"
     },
     "document_id": "doc-attention",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-webb-carbon",
+    "headline": "Reading a planet’s atmosphere in infrared",
+    "summary": "Webb observations detect carbon dioxide in young giant exoplanets. Light can tell us about worlds we cannot visit.",
+    "topic_ids": [
+      "space",
+      "chemistry"
+    ],
+    "source_ids": [
+      "webb-carbon"
+    ],
+    "sources": [
+      {
+        "source_id": "webb-carbon",
+        "title": "NASA Science — Reading a planet’s atmosphere in infrared",
+        "url": "https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2025-03-17",
+    "difficulty": "beginner",
+    "mode": "latest",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": null,
+      "historical_caveat": "A molecular detection is evidence about chemistry, not evidence of life."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for space"
+    },
+    "document_id": "doc-webb-carbon",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-webb-candidate",
+    "headline": "How do you photograph a planet beside a star?",
+    "summary": "Webb found a faint infrared source near TWA 7 that may be a Saturn-mass planet.",
+    "topic_ids": [
+      "space"
+    ],
+    "source_ids": [
+      "webb-candidate"
+    ],
+    "sources": [
+      {
+        "source_id": "webb-candidate",
+        "title": "NASA JPL — How do you photograph a planet beside a star?",
+        "url": "https://www.jpl.nasa.gov/news/likely-saturn-mass-planet-imaged-by-nasa-webb-is-lightest-ever-seen/",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2025-06-25",
+    "difficulty": "beginner",
+    "mode": "latest",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": null,
+      "historical_caveat": "This is a planet candidate; the announcement requires confirmation."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for space"
+    },
+    "document_id": "doc-webb-candidate",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-brown-dwarfs",
+    "headline": "The worlds between planets and stars",
+    "summary": "SPHEREx spectra reveal rich atmospheres in brown dwarfs, objects too small to sustain hydrogen fusion.",
+    "topic_ids": [
+      "space",
+      "physics"
+    ],
+    "source_ids": [
+      "brown-dwarfs"
+    ],
+    "sources": [
+      {
+        "source_id": "brown-dwarfs",
+        "title": "Caltech / NASA SPHEREx — The worlds between planets and stars",
+        "url": "https://spherex.caltech.edu/news/nasa-s-spherex-telescope-sees-menagerie-of-brown-dwarfs",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2026-10-08",
+    "difficulty": "beginner",
+    "mode": "latest",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": null,
+      "historical_caveat": "Atmospheric models do not fully reproduce cloudy transitions."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for space"
+    },
+    "document_id": "doc-brown-dwarfs",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-galactic-ice",
+    "headline": "Where does water hide before planets form?",
+    "summary": "SPHEREx maps vast regions of interstellar ice inside clouds where new stars form.",
+    "topic_ids": [
+      "space",
+      "chemistry"
+    ],
+    "source_ids": [
+      "galactic-ice"
+    ],
+    "sources": [
+      {
+        "source_id": "galactic-ice",
+        "title": "Caltech / NASA SPHEREx — Where does water hide before planets form?",
+        "url": "https://spherex.caltech.edu/news/interstellar-glaciers-nasa-s-spherex-maps-vast-galactic-ice-regions",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2026-04-15",
+    "difficulty": "beginner",
+    "mode": "latest",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": null,
+      "historical_caveat": "Finding ingredients associated with life does not demonstrate life."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for space"
+    },
+    "document_id": "doc-galactic-ice",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-spherex",
+    "headline": "One telescope, a map of the whole sky",
+    "summary": "SPHEREx surveys the sky in near-infrared light to investigate galaxies, cosmic history, and interstellar ices.",
+    "topic_ids": [
+      "space",
+      "technology"
+    ],
+    "source_ids": [
+      "spherex"
+    ],
+    "sources": [
+      {
+        "source_id": "spherex",
+        "title": "Caltech IPAC — One telescope, a map of the whole sky",
+        "url": "https://www.ipac.caltech.edu/future/project/spherex",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2025-03-11",
+    "difficulty": "beginner",
+    "mode": "latest",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": null,
+      "historical_caveat": "The date is the mission launch date, not a publication date. This overview describes mission goals."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for space"
+    },
+    "document_id": "doc-spherex",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-higgs",
+    "headline": "A field, a particle, and the question of mass",
+    "summary": "The Higgs boson provides evidence for a field through which elementary particles acquire mass.",
+    "topic_ids": [
+      "physics"
+    ],
+    "source_ids": [
+      "higgs"
+    ],
+    "sources": [
+      {
+        "source_id": "higgs",
+        "title": "CERN — A field, a particle, and the question of mass",
+        "url": "https://home.cern/science/physics/higgs-boson",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2012-07-04",
+    "difficulty": "beginner",
+    "mode": "timeless",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": "Learn to interpret scientific evidence.",
+      "historical_caveat": "The date is the discovery announcement. Not all mass comes directly from the Higgs field."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for physics"
+    },
+    "document_id": "doc-higgs",
+    "generation": {
+      "provider": "manual",
+      "model": null,
+      "generated_at": null,
+      "is_fixture": true
+    }
+  },
+  {
+    "id": "post-ocean",
+    "headline": "What can ocean data tell us about acidification?",
+    "summary": "Explore the connections between carbon dioxide, ocean pH, and marine chemistry with NOAA’s classroom resources.",
+    "topic_ids": [
+      "climate",
+      "chemistry"
+    ],
+    "source_ids": [
+      "ocean"
+    ],
+    "sources": [
+      {
+        "source_id": "ocean",
+        "title": "NOAA — What can ocean data tell us about acidification?",
+        "url": "https://www.noaa.gov/office-education/data-in-the-classroom/ocean-acidification-for-teachers",
+        "locator": "Official publisher page; reviewed 2026-10-24. AI-assisted editorial paraphrase."
+      }
+    ],
+    "published_at": "2025-01-01",
+    "difficulty": "beginner",
+    "mode": "timeless",
+    "reading_time_minutes": 2,
+    "learning_content": {
+      "objectives": [
+        "Explain the main idea.",
+        "Distinguish evidence from interpretation."
+      ],
+      "enduring_relevance": "Learn to interpret scientific evidence.",
+      "historical_caveat": "The source gives January 2025 as its launch month; January 1 is a month-only placeholder. Observations do not represent every ocean location."
+    },
+    "visual": {
+      "kind": "illustration",
+      "url": null,
+      "alt": "Abstract illustration for climate"
+    },
+    "document_id": "doc-ocean",
     "generation": {
       "provider": "manual",
       "model": null,

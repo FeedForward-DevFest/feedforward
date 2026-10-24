@@ -35,7 +35,7 @@ paging = [param("limit", {"type": "integer", "minimum": 1, "maximum": 50, "defau
 identifier = {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"}
 paths = {}
 def route(path, method, response, *, implemented=False, parameters=None, body=None, status="200", auth=None):
-    op = {"summary": ("IMPLEMENTED M0: " if implemented else "PLANNED: ") + response.__name__,
+    op = {"summary": ("IMPLEMENTED: " if implemented else "PLANNED: ") + response.__name__,
           "x-implemented": implemented, "responses": {status: {"description": "Success", "content": {"application/json": {"schema": ref(response)}}}}}
     for error in ["404", "422", "500"] + (["401", "403"] if auth else []):
         op["responses"][error] = {"description": "Error", "content": {"application/json": {"schema": ref(c.ErrorResponse)}}}
@@ -54,7 +54,7 @@ route("/api/topics/search", "get", c.SearchResponse, parameters=[param("q", {"ty
 route("/api/topics/generate", "post", c.Job, body=json_body(c.GenerateRequest), status="202", auth="session")
 route("/api/jobs/{job_id}", "get", c.Job, parameters=[param("job_id", identifier, "path", True)], auth="session")
 for suffix, model in [("", c.Document), ("/graph", c.Graph), ("/flashcards", c.Flashcards), ("/quiz", c.Quiz), ("/related", c.RelatedResponse)]:
-    route("/api/documents/{document_id}" + suffix, "get", model, parameters=[param("document_id", identifier, "path", True)])
+    route("/api/documents/{document_id}" + suffix, "get", model, implemented=(suffix == ''), parameters=[param("document_id", identifier, "path", True)])
 route("/api/documents/upload", "post", c.Job, status="202", auth="session", body={"required":True, "content":{"multipart/form-data":{"schema":{"type":"object", "additionalProperties":False, "required":["file"], "properties":{"file":{"type":"string", "format":"binary", "description":"PDF only, max 10 MiB; validate signature and extraction server-side. Private to session."}}}}}})
 route("/api/chat", "post", c.ChatResponse, body=json_body(c.ChatRequest), auth="session")
 route("/api/admin/metrics", "get", c.MetricsResponse, auth="adminBearer")

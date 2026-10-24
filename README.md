@@ -2,7 +2,7 @@
 
 **Discover. Understand. Remember.** Educational discovery for the GDG DevFest Education Path.
 
-M0 foundation: React/Vite/TypeScript frontend, FastAPI seeded feed, shared schemas, validation tests, and concise workstream handoffs. No AI generation, upload, authentication, database, or cloud deployment is implemented yet. Samples are manually curated historical content, explicitly labeled in the UI.
+M1: responsive React/Vite/TypeScript discovery feed and in-app reader, FastAPI public document API, nine curated posts, topic/text filters, shared schemas and validation tests. Sources include Google, NASA, Caltech, CERN, NOAA and arXiv. No live ingestion, runtime AI generation, upload, authentication, database, or deployment yet. New editorial notes are AI-assisted, source-checked snapshots with explicit caveats.
 
 ## Start here
 
@@ -32,7 +32,7 @@ Frontend, in a second terminal from the repository root:
 npm --prefix frontend run dev
 ```
 
-Open http://127.0.0.1:5173. Vite proxies `/api` to port 8000. The small feed preview switches fixture categories and links to original sources; the in-app reader and full feed design belong to M1. API docs: http://127.0.0.1:8000/docs. Backend startup validates fixtures; missing/corrupt data deliberately prevents readiness.
+Open http://127.0.0.1:5173. Vite proxies `/api` to port 8000. Browse Latest/Timeless, filter the collection, and select an article to read its learning notes and original sources. Reader links use `#document=<id>`. API docs: http://127.0.0.1:8000/docs. Backend startup validates fixtures and public document references.
 
 ```bash
 curl http://127.0.0.1:8000/health

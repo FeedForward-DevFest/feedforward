@@ -2,13 +2,14 @@
 
 Canonical models: `backend/app/models/contracts.py`. `contracts/*.schema.json` and frontend types are generated. `contracts/openapi.planned.json` is the complete machine-readable design, with `x-implemented` on every operation. Runtime `/openapi.json` and `/docs` expose only working endpoints. Unimplemented routes return 404, not fabricated success.
 
-## Implemented in M0
+## Implemented in M0 / M1
 
 | Route | Request | Response |
 | --- | --- | --- |
 | GET /health | none | HealthResponse, 200 |
 | GET /api/health | none | Same health/readiness alias |
 | GET /api/feed | mode=latest (latest/timeless); optional topic; limit=20 (1–50); offset=0 (nonnegative) | FeedResponse, 200 |
+| GET /api/documents/{document_id} | validated document ID; public curated content only | Document, 200; missing/private = 404 |
 
 Feed filters by exact topic ID and mode, sorts by publication date descending then ID descending, and paginates after filtering. `total` counts matching records before slicing. `next_offset` is null at the end; out-of-range offsets/unknown topics yield an empty list. Feed returns public editorial fixtures only, with `data_mode=fixtures`. Startup validates all served records; health implies successful fixture loading, not readiness of any future model or cloud service.
 
@@ -21,7 +22,6 @@ Invalid parameters return 422 with `ErrorResponse`: `{"error":{"code":"invalid_r
 | GET /api/topics/search | q length 2–200, limit/offset as feed | SearchResponse, 200 | M2 |
 | POST /api/topics/generate | GenerateRequest: topic, level | Job, 202 | M2/M3 |
 | GET /api/jobs/{job_id} | job ID | Job, 200 | M2 |
-| GET /api/documents/{document_id} | document ID | Document, 200 | M1 fixture / M2 live |
 | POST /api/documents/upload | multipart `file`, PDF ≤10 MiB | Job, 202 | M2 |
 | GET /api/documents/{document_id}/graph | document ID | Graph, 200 | M3/M4 |
 | POST /api/chat | ChatRequest: document_id, question, optional selected_node_id, level | ChatResponse, 200 | M5 |

@@ -8,7 +8,7 @@
   "paths": {
     "/health": {
       "get": {
-        "summary": "IMPLEMENTED M0: HealthResponse",
+        "summary": "IMPLEMENTED: HealthResponse",
         "x-implemented": true,
         "responses": {
           "200": {
@@ -56,7 +56,7 @@
     },
     "/api/health": {
       "get": {
-        "summary": "IMPLEMENTED M0: HealthResponse",
+        "summary": "IMPLEMENTED: HealthResponse",
         "x-implemented": true,
         "responses": {
           "200": {
@@ -104,7 +104,7 @@
     },
     "/api/feed": {
       "get": {
-        "summary": "IMPLEMENTED M0: FeedResponse",
+        "summary": "IMPLEMENTED: FeedResponse",
         "x-implemented": true,
         "responses": {
           "200": {
@@ -445,8 +445,8 @@
     },
     "/api/documents/{document_id}": {
       "get": {
-        "summary": "PLANNED: Document",
-        "x-implemented": false,
+        "summary": "IMPLEMENTED: Document",
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "Success",
