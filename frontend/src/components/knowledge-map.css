@@ -1,0 +1,20 @@
+.knowledge-map { border-top: 1px solid #cbd5cb; padding-top: 32px; }
+.map-provenance { color: #52685c; font-size: 13px; }
+.map-canvas { height: 360px; width: 100%; border: 1px solid #cbd5cb; border-radius: 16px; background: #f4f7f1; overflow: hidden; margin: 20px 0; }
+.map-canvas .react-flow__node { background: #fffef8; border: 1px solid #8eaa98; border-radius: 12px; padding: 16px; width: 190px; color: #183d2d; }
+.map-canvas .react-flow__node.selected { border: 2px solid #23634b; box-shadow: 0 4px 16px #23634b22; }
+.map-canvas small, .concept-list small { display: block; margin-top: 6px; font-size: 11px; }
+.map-layout { display: grid; grid-template-columns: minmax(140px, 1fr) 3fr; gap: 22px; }
+.concept-list { display: flex; flex-direction: column; gap: 8px; }
+.knowledge-map button { cursor: pointer; border: 1px solid #9db4a4; background: #f8faf5; color: #173d2b; border-radius: 8px; padding: 10px 14px; text-align: left; font: inherit; }
+.knowledge-map button:focus-visible, .knowledge-map textarea:focus-visible { outline: 3px solid #30805c; outline-offset: 3px; }
+.concept-list button[aria-pressed=true], .knowledge-map .map-question { background: #235e45; color: white; }
+.concept-detail { min-width: 0; padding: 20px; border-radius: 14px; background: #f3f5ef; }
+.concept-detail h3 { margin-top: 0; }
+.concept-detail li { margin-bottom: 16px; }
+.map-sources a, .concept-detail li a, .map-empty a { display: block; font-size: 13px; margin: 10px 0; overflow-wrap: anywhere; }
+.map-sources small, .concept-detail a small { display: block; }
+.question-draft { margin-top: 18px; }
+.question-draft textarea { display: block; width: 100%; min-height: 90px; padding: 12px; margin-top: 8px; border: 1px solid #9db4a4; border-radius: 8px; font: inherit; box-sizing: border-box; }
+.question-draft p { font-size: 13px; }
+@media (max-width: 600px) { .map-layout { grid-template-columns: 1fr; } .concept-list { flex-direction: row; flex-wrap: wrap; } .map-canvas { height: 300px; } }

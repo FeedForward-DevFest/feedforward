@@ -5,6 +5,10 @@ See [docs/HANDOFF.md](docs/HANDOFF.md) for the current concise status, commands,
 M1 feed and reader implemented and verified locally. Nine source-backed curated posts; official publisher links; public-only document API. No live ingestion or runtime AI generation. M0 fix: `3f58cee`. Resolve the M1 checkpoint with `git log -1 --format=%H -- docs/HANDOFF.md`. Remote publication remains pending authentication.
 # M2 implementation update
 
+## M4 verified
+
+Reader now includes a React Flow knowledge map, selected concept/neighbor highlighting, definitions, relationship explanations, source citations and a study-question draft action. Public Attention fixture provides the labeled manual fallback; other articles show readable source notes when no graph exists. M5 chat answers remain deferred. Browser suite: `CHROMIUM_PATH=/usr/bin/chromium npm --prefix frontend run test:map` with dev servers running. All browser scenarios, 45 backend tests, contracts/types and build pass. Real Gemma generation remains blocked separately.
+
 See docs/ingestion.md for the new backend API workflow and limits. 42 backend tests and frontend build pass. Live arXiv verification remains pending. Private state is process-local, one worker only; restart clears it. M2 remains IN_PROGRESS until remaining acceptance checks finish.
 
 # M3 implementation update

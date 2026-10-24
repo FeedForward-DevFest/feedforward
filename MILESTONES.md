@@ -48,12 +48,12 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M4 — Interactive Knowledge Map
 
-**Owner:** Graph / interactive learning. **Dependencies:** M0 graph fixture; M3 for live generation. **Status: TODO**
+**Owner:** Graph / interactive learning. **Dependencies:** M0 graph fixture; M3 for live generation. **Status: DONE** (fixture-backed acceptance).
 
-- [ ] React Flow nodes/edges, hover definitions, node selection and neighbor highlighting.
-- [ ] Explanation panel, relationship explanations, question action, generation fallback.
+- [x] React Flow nodes/edges, hover definitions, node selection and neighbor highlighting.
+- [x] Explanation panel, relationship explanations, question draft action, generation fallback. AI answers remain M5.
 
-**Acceptance:** Users can explore relationships in a sample paper. **Verification:** Not run.
+**Acceptance:** Users can explore relationships in a sample paper. **Verification:** Playwright against Chromium passed selection, keyboard navigation, citations, question drafting, generated provenance, invalid graph fallback, absent graph and mobile layout. 45 backend tests, contract/type checks and frontend build pass. Generated graph browser coverage uses an intercepted API response; real Gemma inference remains unverified.
 
 ## M5 — Contextual Chat and Revision
 

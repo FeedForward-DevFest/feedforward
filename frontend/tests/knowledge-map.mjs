@@ -1,0 +1,47 @@
+// Run against the dev servers: MAP_BASE_URL=http://127.0.0.1:5173 npm run test:map
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const fixture = JSON.parse(await readFile(new URL('../../fixtures/sample_graph.json', import.meta.url)));
+const paper = JSON.parse(await readFile(new URL('../../fixtures/sample_paper.json', import.meta.url)));
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true });
+try {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  let graph = null;
+  let doc = paper;
+  await page.route('**/api/documents/*', route => route.fulfill({ json: doc }));
+  await page.route('**/api/documents/*/graph', route => graph ? route.fulfill({ json: graph }) : route.fulfill({ status: 404, json: {} }));
+  const base = process.env.MAP_BASE_URL || 'http://127.0.0.1:5173';
+  await page.goto(base + '/#document=doc-attention');
+  await page.getByText('Editorial example ·', { exact: false }).waitFor();
+  await page.locator('.react-flow__node').first().click();
+  await page.locator('.concept-detail h3').waitFor();
+  assert.equal(await page.locator('.concept-detail h3').textContent(), 'Transformer');
+  await page.getByRole('navigation', { name: 'Concepts' }).getByRole('button', { name: 'Attention mechanism' }).focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.concept-detail h3').textContent(), 'Attention');
+  assert.equal(await page.locator('.concept-detail a').first().getAttribute('href'), paper.original_url);
+  await page.getByRole('button', { name: 'Ask about this concept' }).click();
+  assert.match(await page.getByLabel('Study question').inputValue(), /Attention/);
+  await page.getByText('AI answers are coming', { exact: false }).waitFor();
+  graph = { ...fixture, generation: { provider: 'ollama', model: 'gemma3:1b', generated_at: '2026-10-24T00:00:00Z', is_fixture: false } };
+  await page.reload();
+  await page.getByText('AI-generated map ·', { exact: false }).waitFor();
+  graph = { ...fixture, edges: [{ ...fixture.edges[0], target_node_id: 'missing' }] };
+  await page.reload();
+  await page.getByText('Editorial example ·', { exact: false }).waitFor();
+  doc = { ...paper, id: 'another-paper' };
+  graph = null;
+  await page.goto(base + '/#document=another-paper');
+  await page.getByText('A knowledge map isn’t available', { exact: false }).waitFor();
+  assert.equal(await page.locator('.react-flow__node').count(), 0);
+  await page.setViewportSize({ width: 375, height: 812 });
+  doc = paper;
+  await page.goto(base + '/#document=doc-attention');
+  await page.getByText('Editorial example ·', { exact: false }).waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.deepEqual(errors, []);
+  console.log('PASS: map selection, keyboard navigation, source links, question draft, generated provenance, malformed graph fallback, absent graph, mobile layout.');
+} finally { await browser.close(); }

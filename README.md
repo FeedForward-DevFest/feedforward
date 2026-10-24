@@ -45,6 +45,20 @@ Windows: use `py -m venv backend/.venv` and replace `backend/.venv/bin/python` w
 
 ## Verify
 
+M4 adds the knowledge map to the article reader. Open the Attention Is All You Need
+article in Timeless to explore the manual sample map. Select a concept to see its
+definition, neighbors and citations, or draft a study question. AI answers are
+planned for M5. Owner-scoped generated graphs are used when available; other
+articles show source notes when no map exists.
+
+With the frontend dev server running, run the browser checks:
+
+```bash
+# Install Chromium with `npx --prefix frontend playwright install chromium`,
+# or point CHROMIUM_PATH at an existing Chromium installation.
+CHROMIUM_PATH=/usr/bin/chromium npm --prefix frontend run test:map
+```
+
 ```bash
 backend/.venv/bin/python -m pytest -q backend/tests
 backend/.venv/bin/python scripts/export_contracts.py --check
