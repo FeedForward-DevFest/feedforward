@@ -15,7 +15,7 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 - [x] Verify frontend build and backend smoke tests from a clean checkout.
 - [ ] Commit and push all verified changes; record handoff.
 
-**Acceptance:** Frontend and backend start from a clean checkout; sample feed is valid; build/tests pass; changes committed and pushed. **Verification:** Clean Python 3.12/Node 24 checkout passed pinned installs, 37 backend tests, 17 contract checks, generated TypeScript check, frontend build, backend health/feed smoke, and Vite proxy smoke. Corrective commit/push remains pending because this environment lacks private-remote credentials.
+**Acceptance:** Frontend and backend start from a clean checkout; sample feed is valid; build/tests pass; changes committed and pushed. **Verification:** Clean Python 3.12/Node 24 checkout passed pinned installs, 37 backend tests, 17 contract checks, generated TypeScript check, frontend build, backend health/feed smoke, and Vite proxy smoke. Corrective commit `3f58cee` exists locally; push remains pending because this environment lacks private-remote credentials.
 
 ## M1 — Latest and Timeless Feed
 

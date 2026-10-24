@@ -29,8 +29,8 @@ npm --prefix frontend run build
 - All 17 JSON contracts and generated TypeScript match the canonical Pydantic models.
 - TypeScript/Vite production build passed.
 - FastAPI health/feed and Vite-to-FastAPI proxy smoke tests passed on loopback ports 8000/5173.
-- Baseline foundation commit: `de20f5b`. Corrective verification commit: pending this handoff update.
-- Remote publication blocker: private GitHub authentication is unavailable here (`git ls-remote` cannot read credentials; `gh` is not installed). The locally cached `origin/main` and `HEAD` both point to `de20f5b`.
+- Baseline foundation commit: `de20f5b`. Corrective verification commit: `3f58cee` (local; push pending).
+- Remote publication blocker: private GitHub authentication is unavailable here (`git ls-remote` cannot read credentials; `gh` is not installed). The locally cached `origin/main` points to `de20f5b`; local `main` is two commits ahead.
 - External-volume macOS `._*` metadata files are ignored by Git and the schema scan. pip may warn about metadata sidecars; these are not project dependencies.
 
 ## Boundaries and next task
@@ -39,7 +39,7 @@ No model, upload, job worker, database, auth, graph renderer, reader, chat, revi
 
 Next three tasks:
 
-1. Commit and push the dependency-lock and handoff correction from an authenticated environment; record the resulting SHA here.
+1. Push corrective commit `3f58cee` from an authenticated environment and confirm the remote SHA.
 2. Mark M0 `DONE` only after the push is confirmed.
 3. Assign M1, then have the frontend owner build the responsive Latest/Timeless cards and reader while coordinating the fixture-backed document route with backend.
 

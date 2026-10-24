@@ -29,10 +29,10 @@ Results: 37 tests passed (one known TestClient deprecation warning), 17 contract
 
 ## Known issues and next three tasks
 
-- Private GitHub authentication is unavailable in this environment, so remote verification/push is blocked. Locally cached `origin/main` and `HEAD` both point to baseline commit `de20f5b`.
-- Relevant corrective commit SHA: pending this documentation update.
+- Private GitHub authentication is unavailable in this environment, so remote verification/push is blocked. Locally cached `origin/main` points to baseline commit `de20f5b`; local `main` is two commits ahead.
+- Relevant corrective commit SHA: `3f58cee` (local; push pending).
 
-1. Commit and push this verified checkpoint from an authenticated environment, then record its SHA.
+1. Push corrective commit `3f58cee` from an authenticated environment and confirm the remote SHA.
 2. Mark M0 `DONE` only after confirming the remote branch.
 3. Explicitly assign M1; then implement the responsive feed/reader and fixture-backed document read path without starting later milestones.
 
