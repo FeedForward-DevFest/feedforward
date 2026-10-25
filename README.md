@@ -1,4 +1,4 @@
-# FeedForward
+[feedforward-architecture.md](https://github.com/user-attachments/files/33917020/feedforward-architecture.md)# FeedForward
 
 **Discover. Understand. Remember.** Educational discovery for the GDG DevFest Education Path.
 
@@ -13,6 +13,81 @@ and a four-stage teaching diagram; these are not generated for private uploads.
 Real model verification remains pending; see [integration notes](docs/integration.md).
 The main feed remains curated. Private session data is memory-only; no
 Firebase project or deployment has been configured.
+
+[Uploading # FeedForward — Current Architecture
+
+```mermaid
+flowchart TB
+    subgraph SOURCES[Research Sources]
+        RSS[Selected Official RSS Feeds]
+        ARXIV[arXiv Research Papers]
+        PDF[User PDF Uploads]
+        CURATED[Curated Article Catalog]
+        DIRECTORY[Publisher Directory]
+    end
+
+    subgraph CLIENT[Frontend — React / TypeScript / Vite]
+        FEED[Latest & Timeless Feed]
+        READER[Article Reader]
+        SEARCH[Search & Interests]
+        LEARN[AI Chat / Knowledge Graph / Quizzes]
+        ADMIN[Admin Metrics]
+    end
+
+    subgraph SERVER[Backend — FastAPI / Python]
+        API[REST API]
+        INGEST[Ingestion & PDF Extraction]
+        ARTICLES[Article & Source Services]
+        JOBS[AI Generation Jobs]
+        METRICS[Pipeline Metrics]
+    end
+
+    subgraph MODELS[Gemma Inference — Configurable]
+        NAV[UF NaviGator API]
+        OLLAMA[Local Ollama]
+    end
+
+    subgraph STATE[Current Runtime State]
+        MEM[In-Memory Articles / Jobs / Generated Artifacts]
+        LOCAL[Browser Local Storage — Preferences]
+    end
+
+    subgraph OPTIONAL[Optional / Not Yet Fully Configured]
+        FIREBASE[Firebase Auth / Firestore]
+        CLOUD[Cloud Hosting & Persistent Storage]
+    end
+
+    RSS --> INGEST
+    ARXIV --> INGEST
+    PDF --> INGEST
+    CURATED --> ARTICLES
+    DIRECTORY -.-> INGEST
+    INGEST --> ARTICLES
+    ARTICLES --> MEM
+    JOBS --> MEM
+    JOBS --> NAV
+    JOBS --> OLLAMA
+    CLIENT -->|HTTP / JSON| API
+    API --> ARTICLES
+    API --> INGEST
+    API --> JOBS
+    API --> METRICS
+    FEED --> READER
+    READER --> LEARN
+    SEARCH --> LOCAL
+    API -.-> FIREBASE
+    SERVER -.-> CLOUD
+
+    classDef planned fill:#f9fafb,stroke:#9ca3af,stroke-dasharray:5 5,color:#374151;
+    class FIREBASE,CLOUD planned;
+```
+
+**Legend:** Solid arrows represent implemented data or request paths. Dashed arrows indicate candidate sources or optional/planned integrations. Gemma requires a configured provider and working credentials.
+
+**Current limitations:** Publisher directory entries do not mean all publishers are automatically scraped. Runtime state is in memory, and deployment and Firebase setup require configuration.
+feedforward-architecture.md…]()
+
+
 
 ## Start here
 
