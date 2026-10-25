@@ -82,6 +82,9 @@ flowchart TB
     class FIREBASE,CLOUD planned;
 ```
 
+<img width="772" height="592" alt="image" src="https://github.com/user-attachments/assets/d1d80a2e-f080-4af6-b9ea-16a5ace1e885" />
+
+
 **Legend:** Solid arrows represent implemented data or request paths. Dashed arrows indicate candidate sources or optional/planned integrations. Gemma requires a configured provider and working credentials.
 
 **Current limitations:** Publisher directory entries do not mean all publishers are automatically scraped. Runtime state is in memory, and deployment and Firebase setup require configuration.
