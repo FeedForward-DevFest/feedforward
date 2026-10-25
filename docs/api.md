@@ -30,6 +30,8 @@ Invalid parameters return 422 with `ErrorResponse`: `{"error":{"code":"invalid_r
 | --- | --- | --- | --- |
 | GET /api/documents/{document_id}/related | document ID; owner session for private documents | RelatedResponse, 200; existing catalog URLs plus up to four keyword-matched public curated articles | M6 |
 | GET /api/admin/metrics | ADMIN_METRICS_TOKEN bearer token, minimum 32 characters | MetricsResponse, 200; 401 invalid/missing token; 503 unconfigured | M6 |
+| GET /api/source-catalog | none | SourceCatalogResponse, 200; 166 candidate publisher websites with verification status | M6 extension |
+| GET /api/source-previews | none | SourcePreviewResponse, 200; bounded official-RSS previews and unavailable-source list | M6 extension |
 
 Related resources are deduplicated HTTPS source-catalog links, not a live search.
 Private upload placeholder URLs are excluded. Uploaded and imported documents
@@ -37,6 +39,10 @@ retain source-only extracted keywords for related-reading ranking. The UI
 prepares a study brief with overview, keywords, caveats and source links for
 manual NotebookLM import. Metrics cover this process since
 startup; see docs/integration.md for precise counter and duration semantics.
+The source endpoints are public and contain no uploaded document text. Catalog
+rows are candidates, not pre-approved scraping targets; see
+docs/auth-and-sources.md. Firebase identity/preferences do not alter backend
+private-document ownership, which remains the signed session cookie.
 
 Search returns existing matching public content first, with no implicit retrieval/generation; generation is a separate explicit request. Normalize query whitespace/case and rank title/topic matches ahead of summary matches. Request generation creates a queued job; it does not block feed delivery. POST retries must use deduplication before inference is enabled. Contract changes for idempotency should be coordinated before M2 implementation.
 

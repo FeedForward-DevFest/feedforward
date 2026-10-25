@@ -1,11 +1,8 @@
 # Active context
 
-- **Milestone:** M6 integration extension: automatic beginner generation after import, source-only keywords and related reading, credited article images, prepared NotebookLM study brief. Browser automation and live-provider acceptance remain pending. See docs/integration.md.
-- **Owner:** Integration. User explicitly assigned M6 and requested UF NaviGator Gemma 4 support; live verification deferred by user choice.
-- **Working code:** Feed/reader with nine credited publisher visuals, PDF/arXiv import with source-only keywords and automatic beginner generation, job polling/reconnect, manual generation controls, summary/map/chat/revision refresh, keyword-ranked related reading, NotebookLM study brief, protected metrics API/dashboard.
-- **Provider:** AI_PROVIDER=navigator selects UF Toolkit with NAVIGATOR_MODEL=gemma-4-31b-it and server-only NAVIGATOR_TOOLKIT_API_KEY. Ollama remains default. No key is committed or automatically loaded from .env.
-- **Contracts:** Python canonical; navigator added to generation provenance and schemas/types regenerated. Related and metrics operations marked implemented.
-- **Verified here:** 62 backend tests, 17 contract checks, generated types, production build; direct browser preview of feed images and study brief. Integration test uses the real routes/provider adapter with external inference simulated.
-- **Pending:** Automated browser integration suite could not launch Chrome in this sandbox. Real Gemma/UF API access and live arXiv import remain unverified.
-- **Limits:** Single-process, memory-only private data/jobs/cache/metrics. Admin bearer secret required (minimum 32 characters); no Firebase login or deployment. NotebookLM is a manual handoff, not an API integration.
-- **Next:** Run browser suites on a local machine with Playwright Chromium, run live Gemma evaluations with a server-only key, and prepare M7 demo/submission.
+- **Milestone:** M6 experience/discovery extension implemented and locally verified; Firebase project setup, live Google login and real Gemma acceptance remain pending.
+- **Working code:** Nine curated educational posts/readers; separate Upload, Sources, Login, Settings and interest-onboarding screens; local guest mode; optional Firebase Google/anonymous auth with Firestore preferences; interest-based curated-feed ranking; 166 candidate publisher directory entries and bounded official RSS previews from Google Research and Cloudflare. Previous PDF/arXiv, source-only keywords, related reading, maps, chat, revision, NotebookLM brief and metrics remain.
+- **Contracts:** Python canonical; 2 source-discovery routes/models added; 19 generated contract files and TypeScript synchronized.
+- **Verified here:** 64 backend tests, 19 contract checks, TypeScript contract check, production build, and real-browser upload/reader/AI-failure/metrics/mobile integration. Map/learning browser regression results are recorded in docs/HANDOFF.md.
+- **Limits:** No Firebase project exists, so Google login/Firestore sync cannot be live-tested; local guest works. Firebase does not authorize FastAPI private documents; those remain cookie/session-local and memory-only. The CSV is an unverified publisher directory, not permission to scrape. Only two checked RSS feeds are live. Main feed remains curated. Real NaviGator/Gemma calls need a server-only key.
+- **Next:** Create Firebase project and deploy owner-only rules; verify live Google login and preference sync. Verify real Gemma/PDF generation with server-only credentials. Rehearse the deadline demo/submission.

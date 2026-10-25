@@ -1,0 +1,167 @@
+company,content_url,category,status
+OpenAI,https://openai.com/news/,AI Research,candidate_unverified
+Google Research,https://research.google/blog/,AI Research,candidate_unverified
+Google DeepMind,https://deepmind.google/discover/blog/,AI Research,candidate_unverified
+Anthropic,https://www.anthropic.com/research,AI Research,candidate_unverified
+Microsoft Research,https://www.microsoft.com/en-us/research/blog/,AI Research,candidate_unverified
+Meta AI,https://ai.meta.com/blog/,AI Research,candidate_unverified
+Amazon Science,https://www.amazon.science/blog,AI Research,candidate_unverified
+Apple Machine Learning,https://machinelearning.apple.com/,AI Research,candidate_unverified
+NVIDIA Research,https://research.nvidia.com/,AI Research,candidate_unverified
+IBM Research,https://research.ibm.com/blog,AI Research,candidate_unverified
+Hugging Face,https://huggingface.co/blog,AI Research,candidate_unverified
+Cohere,https://cohere.com/research,AI Research,candidate_unverified
+AI2,https://allenai.org/blog,AI Research,candidate_unverified
+Mistral AI,https://mistral.ai/news,AI Research,candidate_unverified
+Stability AI,https://stability.ai/news,AI Research,candidate_unverified
+Runway,https://runwayml.com/research,AI Research,candidate_unverified
+Databricks,https://www.databricks.com/blog,Data,candidate_unverified
+Snowflake,https://www.snowflake.com/en/blog/,Data,candidate_unverified
+MongoDB,https://www.mongodb.com/blog,Data,candidate_unverified
+Redis,https://redis.io/blog/,Data,candidate_unverified
+Cloudflare,https://blog.cloudflare.com/,Infrastructure,candidate_unverified
+GitHub,https://github.blog/engineering/,Developer Tools,candidate_unverified
+GitLab,https://about.gitlab.com/blog/,Developer Tools,candidate_unverified
+JetBrains,https://blog.jetbrains.com/,Developer Tools,candidate_unverified
+Docker,https://www.docker.com/blog/,Developer Tools,candidate_unverified
+HashiCorp,https://www.hashicorp.com/en/blog,Developer Tools,candidate_unverified
+AMD,https://www.amd.com/en/blogs.html,Semiconductors,candidate_unverified
+Intel,https://www.intel.com/content/www/us/en/newsroom/home.html,Semiconductors,candidate_unverified
+Qualcomm,https://www.qualcomm.com/news/onq,Semiconductors,candidate_unverified
+Arm,https://newsroom.arm.com/blog,Semiconductors,candidate_unverified
+TSMC,https://pr.tsmc.com/english,Semiconductors,candidate_unverified
+Samsung Research,https://research.samsung.com/blog,Semiconductors,candidate_unverified
+ASML,https://www.asml.com/en/news/stories,Semiconductors,candidate_unverified
+Broadcom,https://www.broadcom.com/blog,Semiconductors,candidate_unverified
+Synopsys,https://www.synopsys.com/blogs.html,Semiconductors,candidate_unverified
+Cadence,https://www.cadence.com/en_US/home/blogs.html,Semiconductors,candidate_unverified
+Siemens,https://blogs.sw.siemens.com/,Industrial,candidate_unverified
+GE Aerospace,https://www.geaerospace.com/news,Aerospace,candidate_unverified
+NASA JPL,https://www.jpl.nasa.gov/news/,Research Institute,candidate_unverified
+SpaceX,https://www.spacex.com/updates/,Aerospace,candidate_unverified
+Rocket Lab,https://www.rocketlabusa.com/updates/,Aerospace,candidate_unverified
+Blue Origin,https://www.blueorigin.com/news,Aerospace,candidate_unverified
+ESA,https://www.esa.int/Newsroom,Research Institute,candidate_unverified
+CERN,https://home.cern/news,Research Institute,candidate_unverified
+IBM Quantum,https://www.ibm.com/quantum/blog,Quantum,candidate_unverified
+Google Quantum AI,https://quantumai.google/discover/,Quantum,candidate_unverified
+IonQ,https://www.ionq.com/news,Quantum,candidate_unverified
+Rigetti,https://www.rigetti.com/news,Quantum,candidate_unverified
+D-Wave,https://www.dwavequantum.com/company/newsroom/,Quantum,candidate_unverified
+Quantinuum,https://www.quantinuum.com/news,Quantum,candidate_unverified
+Boston Dynamics,https://bostondynamics.com/blog/,Robotics,candidate_unverified
+Figure AI,https://www.figure.ai/news,Robotics,candidate_unverified
+Agility Robotics,https://www.agilityrobotics.com/content,Robotics,candidate_unverified
+ABB Robotics,https://new.abb.com/news,Robotics,candidate_unverified
+Nuro,https://www.nuro.ai/news,Robotics,candidate_unverified
+Waymo,https://waymo.com/blog/,Robotics,candidate_unverified
+Tesla,https://www.tesla.com/blog,Robotics,candidate_unverified
+Zipline,https://www.flyzipline.com/newsroom,Robotics,candidate_unverified
+Moderna,https://www.modernatx.com/en-US/media-center/all-media,Biotechnology,candidate_unverified
+BioNTech,https://www.biontech.com/en/home.html,Biotechnology,candidate_unverified
+Genentech,https://www.gene.com/stories,Biotechnology,candidate_unverified
+Amgen,https://www.amgen.com/stories,Biotechnology,candidate_unverified
+Ginkgo Bioworks,https://www.ginkgobioworks.com/blog/,Biotechnology,candidate_unverified
+Illumina,https://www.illumina.com/science.html,Biotechnology,candidate_unverified
+10x Genomics,https://www.10xgenomics.com/blog,Biotechnology,candidate_unverified
+Benchling,https://www.benchling.com/blog,Biotechnology,candidate_unverified
+Recursion,https://www.recursion.com/news,Biotechnology,candidate_unverified
+Deep Genomics,https://www.deepgenomics.com/news,Biotechnology,candidate_unverified
+Schrodinger,https://www.schrodinger.com/blog/,Biotechnology,candidate_unverified
+Regeneron,https://www.regeneron.com/stories,Biotechnology,candidate_unverified
+Vertex Pharmaceuticals,https://www.vrtx.com/stories/,Biotechnology,candidate_unverified
+Thermo Fisher Scientific,https://www.thermofisher.com/blog/,Life Sciences,candidate_unverified
+Pacific Biosciences,https://www.pacb.com/blog/,Life Sciences,candidate_unverified
+Oxford Nanopore,https://nanoporetech.com/about-us/news,Life Sciences,candidate_unverified
+Veeva,https://www.veeva.com/blog/,Life Sciences,candidate_unverified
+3M,https://news.3m.com/,Materials,candidate_unverified
+BASF,https://www.basf.com/global/en/media/news-releases,Materials,candidate_unverified
+Dow,https://corporate.dow.com/en-us/news.html,Materials,candidate_unverified
+Corning,https://www.corning.com/worldwide/en/innovation.html,Materials,candidate_unverified
+First Solar,https://www.firstsolar.com/en/Newsroom,Energy,candidate_unverified
+Enphase Energy,https://enphase.com/blog,Energy,candidate_unverified
+Bloom Energy,https://www.bloomenergy.com/news/,Energy,candidate_unverified
+Form Energy,https://formenergy.com/insights/,Energy,candidate_unverified
+Commonwealth Fusion Systems,https://cfs.energy/news-and-media/,Energy,candidate_unverified
+Helion Energy,https://www.helionenergy.com/articles/,Energy,candidate_unverified
+TAE Technologies,https://tae.com/news/,Energy,candidate_unverified
+Planet Labs,https://www.planet.com/pulse/,Space,candidate_unverified
+Maxar,https://blog.maxar.com/,Space,candidate_unverified
+Esri,https://www.esri.com/arcgis-blog/,Geospatial,candidate_unverified
+Autodesk,https://www.autodesk.com/blogs/,Engineering,candidate_unverified
+Ansys,https://www.ansys.com/blog,Engineering,candidate_unverified
+Dassault Systemes,https://blog.3ds.com/,Engineering,candidate_unverified
+MathWorks,https://blogs.mathworks.com/,Engineering,candidate_unverified
+Wolfram,https://blog.wolfram.com/,Engineering,candidate_unverified
+Unity,https://unity.com/blog,Simulation,candidate_unverified
+Epic Games,https://www.unrealengine.com/en-US/blog,Simulation,candidate_unverified
+Palo Alto Networks,https://unit42.paloaltonetworks.com/,Cybersecurity,candidate_unverified
+CrowdStrike,https://www.crowdstrike.com/en-us/blog/,Cybersecurity,candidate_unverified
+Microsoft Security,https://www.microsoft.com/en-us/security/blog/,Cybersecurity,candidate_unverified
+Google Security,https://security.googleblog.com/,Cybersecurity,candidate_unverified
+Cisco,https://blogs.cisco.com/,Networking,candidate_unverified
+Ericsson,https://www.ericsson.com/en/blog,Networking,candidate_unverified
+Nokia,https://www.nokia.com/blog/,Networking,candidate_unverified
+Cloudflare Research,https://blog.cloudflare.com/tag/research/,Networking,candidate_unverified
+Stripe,https://stripe.com/blog/engineering,Engineering,candidate_unverified
+Uber,https://www.uber.com/blog/engineering/,Engineering,candidate_unverified
+Netflix,https://netflixtechblog.com/,Engineering,candidate_unverified
+Spotify,https://engineering.atspotify.com/,Engineering,candidate_unverified
+Airbnb,https://medium.com/airbnb-engineering,Engineering,candidate_unverified
+Meta Engineering,https://engineering.fb.com/,Engineering,candidate_unverified
+LinkedIn,https://www.linkedin.com/blog/engineering,Engineering,candidate_unverified
+Pinterest,https://medium.com/@Pinterest_Engineering,Engineering,candidate_unverified
+Figma,https://www.figma.com/blog/engineering/,Engineering,candidate_unverified
+Canva,https://www.canva.dev/blog/engineering/,Engineering,candidate_unverified
+Shopify,https://shopify.engineering/,Engineering,candidate_unverified
+DoorDash,https://doordash.engineering/,Engineering,candidate_unverified
+Discord,https://discord.com/blog/engineering,Engineering,candidate_unverified
+Slack,https://slack.engineering/,Engineering,candidate_unverified
+Dropbox,https://dropbox.tech/,Engineering,candidate_unverified
+ByteDance,https://www.bytedance.com/en/news,Engineering,candidate_unverified
+Tencent,https://www.tencent.com/en-us/articles.html,Engineering,candidate_unverified
+Baidu,https://research.baidu.com/,AI Research,candidate_unverified
+Alibaba Cloud,https://www.alibabacloud.com/blog,Infrastructure,candidate_unverified
+Huawei,https://www.huawei.com/en/news,Telecommunications,candidate_unverified
+Salesforce,https://engineering.salesforce.com/,Engineering,candidate_unverified
+Oracle,https://blogs.oracle.com/,Engineering,candidate_unverified
+SAP,https://community.sap.com/t5/technology-blogs-by-sap/bg-p/technology-blog-sap,Engineering,candidate_unverified
+Red Hat,https://www.redhat.com/en/blog,Engineering,candidate_unverified
+Canonical,https://ubuntu.com/blog,Engineering,candidate_unverified
+Elastic,https://www.elastic.co/blog/,Data,candidate_unverified
+Grafana Labs,https://grafana.com/blog/,Data,candidate_unverified
+Confluent,https://www.confluent.io/blog/,Data,candidate_unverified
+Cockroach Labs,https://www.cockroachlabs.com/blog/,Data,candidate_unverified
+ClickHouse,https://clickhouse.com/blog,Data,candidate_unverified
+Timescale,https://www.tigerdata.com/blog,Data,candidate_unverified
+Supabase,https://supabase.com/blog,Developer Tools,candidate_unverified
+Vercel,https://vercel.com/blog,Developer Tools,candidate_unverified
+Netlify,https://www.netlify.com/blog/,Developer Tools,candidate_unverified
+Sentry,https://blog.sentry.io/,Developer Tools,candidate_unverified
+Postman,https://blog.postman.com/,Developer Tools,candidate_unverified
+Twilio,https://www.twilio.com/en-us/blog,Developer Tools,candidate_unverified
+Fastly,https://www.fastly.com/blog,Infrastructure,candidate_unverified
+DigitalOcean,https://www.digitalocean.com/blog,Infrastructure,candidate_unverified
+Akamai,https://www.akamai.com/blog,Infrastructure,candidate_unverified
+Nutanix,https://www.nutanix.com/blog,Infrastructure,candidate_unverified
+VMware,https://blogs.vmware.com/,Infrastructure,candidate_unverified
+Arista Networks,https://blogs.arista.com/,Networking,candidate_unverified
+Juniper Networks,https://blogs.juniper.net/en-us/,Networking,candidate_unverified
+Zscaler,https://www.zscaler.com/blogs,Cybersecurity,candidate_unverified
+Fortinet,https://www.fortinet.com/blog,Cybersecurity,candidate_unverified
+SentinelOne,https://www.sentinelone.com/blog/,Cybersecurity,candidate_unverified
+Check Point,https://blog.checkpoint.com/,Cybersecurity,candidate_unverified
+Datadog,https://www.datadoghq.com/blog/,Infrastructure,candidate_unverified
+New Relic,https://newrelic.com/blog,Infrastructure,candidate_unverified
+Splunk,https://www.splunk.com/en_us/blog.html,Infrastructure,candidate_unverified
+Palantir,https://blog.palantir.com/,Data,candidate_unverified
+Scale AI,https://scale.com/blog,AI Research,candidate_unverified
+Weights & Biases,https://wandb.ai/site/articles,AI Research,candidate_unverified
+Together AI,https://www.together.ai/blog,AI Research,candidate_unverified
+Fireworks AI,https://fireworks.ai/blog,AI Research,candidate_unverified
+Perplexity,https://www.perplexity.ai/hub/blog,AI Research,candidate_unverified
+ElevenLabs,https://elevenlabs.io/blog,AI Research,candidate_unverified
+Sakana AI,https://sakana.ai/blog/,AI Research,candidate_unverified
+Hippocratic AI,https://www.hippocraticai.com/news,Healthcare AI,candidate_unverified
+Insilico Medicine,https://insilico.com/news,Healthcare AI,candidate_unverified
+Tempus AI,https://www.tempus.com/news/,Healthcare AI,candidate_unverified

@@ -37,6 +37,8 @@ from app.api.chat import router as chat_router
 app.include_router(chat_router)
 from app.api.integration import router as integration_router
 app.include_router(integration_router)
+from app.api.discovery import router as discovery_router
+app.include_router(discovery_router)
 
 def error_response(request: Request, status: int, code: str, message: str):
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}, "request_id": getattr(request.state, "request_id", "unavailable")})

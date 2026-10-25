@@ -25,6 +25,7 @@ try {
   await page.getByRole('button', { name: 'Check answers', exact: true }).click();
   await page.getByText('Score: 1 / 1').waitFor();
   await page.getByRole('link', { name: 'Back to the feed' }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Upload' }).click();
   await page.getByLabel('Research PDF', { exact: true }).setInputFiles({ name: 'study.pdf', mimeType: 'application/pdf', buffer: pdf });
   await page.getByRole('button', { name: 'Upload PDF', exact: true }).click();
   await page.getByRole('heading', { name: 'Uploaded PDF', exact: true }).waitFor();
@@ -59,7 +60,17 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.getByRole('link', { name: 'Back to feed', exact: false }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: /continue as guest/i }).click();
+  await page.getByRole('group', { name: 'Fields' }).getByRole('button', { name: /Space & astronomy/ }).click();
+  await page.getByRole('button', { name: 'Continue to topics →' }).click();
+  await page.getByRole('group', { name: 'Related topics' }).getByRole('button', { name: /Astronomy/ }).click();
+  await page.getByRole('button', { name: 'Save my interests' }).click();
+  await page.getByRole('heading', { name: 'Your interests' }).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Explore' }).click();
+  await page.getByRole('button', { name: 'For you' }).click();
+  await page.getByText(/Ranked by your selected interests/).waitFor();
   assert.deepEqual(errors, []);
   await context.close();
-  console.log('PASS: real feed/reader, map/revision, NotebookLM bundle, PDF upload, cookie/proxy ownership, generation/chat failure, protected metrics and mobile layout.');
+  console.log('PASS: real feed/reader, map/revision, NotebookLM bundle, PDF upload, cookie/proxy ownership, generation/chat failure, protected metrics, mobile layout and guest interest onboarding.');
 } finally { await browser.close(); }

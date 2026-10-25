@@ -12,7 +12,8 @@ MODELS = {"post": c.Post, "document": c.Document, "graph": c.Graph, "quiz": c.Qu
           "flashcards": c.Flashcards, "job": c.Job, "feed": c.FeedResponse,
           "health": c.HealthResponse, "error": c.ErrorResponse, "search": c.SearchResponse,
           "generate-request": c.GenerateRequest, "chat-request": c.ChatRequest,
-          "chat-response": c.ChatResponse, "related": c.RelatedResponse, "metrics": c.MetricsResponse}
+          "chat-response": c.ChatResponse, "related": c.RelatedResponse, "metrics": c.MetricsResponse,
+          "source-catalog": c.SourceCatalogResponse, "source-preview": c.SourcePreviewResponse}
 Bundle = create_model("Contracts", __base__=c.Contract, **{model.__name__: (model, ...) for model in MODELS.values()})
 bundle = Bundle.model_json_schema()
 outputs = {f"{name}.schema.json": {"$schema": "https://json-schema.org/draft/2020-12/schema", **model.model_json_schema()} for name, model in MODELS.items()}
@@ -50,6 +51,8 @@ def json_body(model):
 route("/health", "get", c.HealthResponse, implemented=True)
 route("/api/health", "get", c.HealthResponse, implemented=True)
 route("/api/feed", "get", c.FeedResponse, implemented=True, parameters=[param("mode", {"type": "string", "enum": ["latest", "timeless"], "default": "latest"}), param("topic", identifier), *paging])
+route("/api/source-catalog", "get", c.SourceCatalogResponse, implemented=True)
+route("/api/source-previews", "get", c.SourcePreviewResponse, implemented=True)
 route("/api/topics/search", "get", c.SearchResponse, parameters=[param("q", {"type":"string", "minLength":2, "maxLength":200}, required=True), *paging])
 route("/api/topics/generate", "post", c.Job, body=json_body(c.GenerateRequest), status="202", auth="session")
 route("/api/jobs/{job_id}", "get", c.Job, parameters=[param("job_id", identifier, "path", True)], auth="session")
@@ -73,7 +76,7 @@ for path, methods in paths.items():
     if path == "/api/documents/upload":
         for code in ["413", "415", "422"]:
             methods["post"]["responses"][code] = {"description":"Upload rejected", "content":{"application/json":{"schema":ref(c.ErrorResponse)}}}
-outputs["openapi.planned.json"] = {"openapi":"3.1.0", "info":{"title":"FeedForward v1 contracts", "version":"0.1.0", "description":"Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."}, "paths": paths, "components":{"schemas":replace_refs(bundle["$defs"]), "securitySchemes":{"session":{"type":"apiKey", "in":"cookie", "name":"ff_session", "description":"Server-issued signed HttpOnly session; private data is process-local."},"adminBearer":{"type":"http", "scheme":"bearer", "description":"Server-only ADMIN_METRICS_TOKEN, minimum 32 characters. Deny by default; Firebase auth is not implemented."}}}}
+outputs["openapi.planned.json"] = {"openapi":"3.1.0", "info":{"title":"FeedForward v1 contracts", "version":"0.1.0", "description":"Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."}, "paths": paths, "components":{"schemas":replace_refs(bundle["$defs"]), "securitySchemes":{"session":{"type":"apiKey", "in":"cookie", "name":"ff_session", "description":"Server-issued signed HttpOnly session; private data is process-local."},"adminBearer":{"type":"http", "scheme":"bearer", "description":"Server-only ADMIN_METRICS_TOKEN, minimum 32 characters. Firebase Auth does not grant admin access."}}}}
 for name, data in outputs.items():
     path = ROOT / "contracts" / name
     content = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

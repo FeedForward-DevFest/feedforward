@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PrioritySource": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Company",
+          "type": "string"
+        },
+        "content_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Content Url",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "candidate_unverified",
+            "verified_rss"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "company",
+        "content_url",
+        "category",
+        "status"
+      ],
+      "title": "PrioritySource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/PrioritySource"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "items",
+    "total"
+  ],
+  "title": "SourceCatalogResponse",
+  "type": "object"
+}

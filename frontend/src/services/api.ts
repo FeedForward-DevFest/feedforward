@@ -1,5 +1,6 @@
 import type { Document, FeedResponse, Graph, ChatRequest, ChatResponse, Flashcards, Quiz } from "../types/contracts";
 import type { Job, RelatedResponse, MetricsResponse } from '../types/contracts';
+import type { SourceCatalogResponse, SourcePreviewResponse } from '../types/contracts';
 const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 async function request<T>(path: string, signal: AbortSignal, init: RequestInit = {}): Promise<T> {
@@ -37,6 +38,8 @@ export async function generateLearning(id: string, level: string, signal: AbortS
 export const fetchJob = (id: string, signal: AbortSignal) => request<Job>('/api/jobs/' + encodeURIComponent(id), signal);
 export const fetchRelated = (id: string, signal: AbortSignal) => request<RelatedResponse>(`/api/documents/${encodeURIComponent(id)}/related`, signal);
 export const fetchMetrics = (token: string, signal: AbortSignal) => request<MetricsResponse>('/api/admin/metrics', signal, { headers: { Authorization: 'Bearer ' + token } });
+export const fetchSourceCatalog = (signal: AbortSignal) => request<SourceCatalogResponse>('/api/source-catalog', signal);
+export const fetchSourcePreviews = (signal: AbortSignal) => request<SourcePreviewResponse>('/api/source-previews', signal);
 export async function fetchFeed(
   mode: "latest" | "timeless",
   signal: AbortSignal,

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SourcePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Url"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "company": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Company",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "provenance": {
+          "const": "official_rss",
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "url",
+        "company",
+        "category",
+        "provenance"
+      ],
+      "title": "SourcePreview",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/SourcePreview"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "sources_checked": {
+      "items": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Sources Checked",
+      "type": "array"
+    },
+    "sources_unavailable": {
+      "items": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Sources Unavailable",
+      "type": "array"
+    },
+    "data_mode": {
+      "const": "live_rss",
+      "title": "Data Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "sources_checked",
+    "sources_unavailable",
+    "data_mode"
+  ],
+  "title": "SourcePreviewResponse",
+  "type": "object"
+}

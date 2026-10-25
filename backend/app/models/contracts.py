@@ -251,6 +251,32 @@ class FeedResponse(Contract):
     next_offset: int | None = Field(ge=0)
     data_mode: Literal["fixtures"]
 
+class PrioritySource(Contract):
+    company: Text
+    content_url: HttpUrl
+    category: Text
+    status: Literal["candidate_unverified", "verified_rss"]
+
+class SourceCatalogResponse(Contract):
+    items: list[PrioritySource]
+    total: int = Field(ge=0)
+
+class SourcePreview(Contract):
+    title: Text
+    summary: Text
+    url: HttpUrl
+    image_url: HttpUrl | None = None
+    published_at: datetime | None = None
+    company: Text
+    category: Text
+    provenance: Literal["official_rss"]
+
+class SourcePreviewResponse(Contract):
+    items: list[SourcePreview]
+    sources_checked: list[Text]
+    sources_unavailable: list[Text]
+    data_mode: Literal["live_rss"]
+
 class SearchResponse(Contract):
     query: Text
     items: list[Post]

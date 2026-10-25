@@ -1,11 +1,15 @@
 # Frontend workstream
 
-M1 adds a responsive three/two/one-column educational feed and in-app document reader. Entry: App.tsx; requests: services/api.ts; styling: styles.css. Read NOW.md and docs/api.md first.
+Read NOW.md, then docs/api.md and docs/auth-and-sources.md for the current M6
+experience/discovery extension. App.tsx keeps the existing feed/reader and adds
+hash-routed Login, Interests, Settings, Upload and Sources pages. Login supports
+local guest without setup; Firebase Google/anonymous login activates only with
+public web config and has not been live-tested. Identity/preferences live in
+services/identity.ts; Firestore rules are owner-only. Onboarding caps fields and
+related topics at five each. “For you” reorders the nine curated posts; it does
+not add new posts. SourceDiscovery shows publisher RSS previews and an unverified
+candidate directory without claiming all sources are scraped. The prior reader,
+upload, map, chat, revision and NotebookLM features remain.
 
-Latest/Timeless show nine curated records total. Text search and topic filters apply to the loaded collection. Reader deep links use #document=<id>, support browser navigation, restore feed focus/scroll, and show notes, limitations, and original sources. Dates display month/year because one source supplies month precision only. No live ingestion, model calls, preference persistence, or later learning tools.
-
-Public GET /api/documents/{document_id} resolves fixtures; missing/private documents return 404. Startup checks every post has a public document and resolving sources. Pydantic model shapes are unchanged; OpenAPI implementation flags regenerated.
-
-Verification: 40 backend tests, frontend build, schema/type drift checks, browser Latest/Timeless, reader, return focus and search empty state. Git publication remains blocked by missing private-repository credentials.
-
-Next: M2 official-source ingestion and refresh; broader subject coverage; M3 level-adapted generation after explicit assignment.
+Checks and limitations: see docs/HANDOFF.md. Important boundary: Firebase user
+identity does not grant access to private backend uploads; ff_session does.

@@ -66,7 +66,7 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 
 ## M6 — Integration and Observability
 
-**Owner:** All. **Dependencies:** M1–M5. **Status: IN_PROGRESS** (implementation complete; live/browser acceptance pending).
+**Owner:** All. **Dependencies:** M1–M5. **Status: IN_PROGRESS** (local implementation/browser checks complete; live provider and Firebase setup pending).
 
 - [x] Connect PDF/arXiv import, job polling, generation, reader, map, chat and revision; show recoverable errors.
 - [x] Source-catalog bundle and manual NotebookLM handoff; exclude private upload placeholder links.
@@ -74,11 +74,15 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 - [x] UF NaviGator Gemma 4 provider adapter with explicit model provenance and contract regeneration.
 - [x] Automatically request beginner learning content after import; persist source-only keywords and suggest public curated related articles.
 - [x] Show credited publisher images/diagrams on curated feed cards and prepare a NotebookLM study brief for manual import.
+- [x] Add dedicated Upload, Sources, Login, Settings and two-step interest onboarding; local guest mode and an interest-ranked curated view.
+- [x] Add optional Firebase Google/anonymous authentication and owner-only Firestore profile rules; live cloud setup awaits a team Firebase project.
+- [x] Import the supplied 166-source CSV as an unverified candidate directory; preview only two separately checked official RSS publishers with original links and images when available.
 - [x] API integration tests, backend suite, contract/type checks and frontend build.
-- [ ] Run browser suites against local servers (Chrome launch aborted in this sandbox; direct browser preview checked images and brief).
+- [x] Run browser suites against local servers (map, learning and integration passed with system Chrome and isolated localhost servers).
 - [ ] Verify real Gemma generation/chat and live arXiv import (Toolkit credentials not supplied; user requested live verification remain pending).
+- [ ] Configure Firebase project/authorized domains/Firestore rules and verify live Google login and profile sync.
 
-**Acceptance:** Complete user flow works without blocking failures in the test environment. **Verification:** 62 backend tests pass, including upload → generation → cited node chat → revision → metrics with simulated external inference; 17 contract checks, generated types and production build pass. Browser integration suite added but not run. No live model or arXiv acceptance claimed. See docs/integration.md.
+**Acceptance:** Complete user flow works without blocking failures in the test environment. **Verification:** 64 backend tests, 19 contract checks, generated types, build and three real-browser suites pass; guest onboarding and live RSS preview were directly checked. External AI inference, Firebase Google login, Firestore sync and live arXiv acceptance are not claimed. See docs/integration.md and docs/auth-and-sources.md.
 
 ## M7 — Demo and Submission
 

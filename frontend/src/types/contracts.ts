@@ -243,6 +243,24 @@ export type DocumentsProcessed = number;
 export type ModelUsage = {
   [k: string]: number;
 } | null;
+export type Company = string;
+export type ContentUrl = string;
+export type Category = string;
+export type Status1 = "candidate_unverified" | "verified_rss";
+export type Items3 = PrioritySource[];
+export type Total2 = number;
+export type Title3 = string;
+export type Summary2 = string;
+export type Url3 = string;
+export type ImageUrl = string | null;
+export type PublishedAt2 = string | null;
+export type Company1 = string;
+export type Category1 = string;
+export type Provenance = "official_rss";
+export type Items4 = SourcePreview[];
+export type SourcesChecked = string[];
+export type SourcesUnavailable = string[];
+export type DataMode2 = "live_rss";
 
 export interface Contracts {
   Post: Post;
@@ -260,6 +278,8 @@ export interface Contracts {
   ChatResponse: ChatResponse;
   RelatedResponse: RelatedResponse;
   MetricsResponse: MetricsResponse;
+  SourceCatalogResponse: SourceCatalogResponse;
+  SourcePreviewResponse: SourcePreviewResponse;
 }
 export interface Post {
   id: Id;
@@ -487,4 +507,30 @@ export interface MetricsResponse {
   api_errors: ApiErrors;
   documents_processed: DocumentsProcessed;
   model_usage: ModelUsage;
+}
+export interface SourceCatalogResponse {
+  items: Items3;
+  total: Total2;
+}
+export interface PrioritySource {
+  company: Company;
+  content_url: ContentUrl;
+  category: Category;
+  status: Status1;
+}
+export interface SourcePreviewResponse {
+  items: Items4;
+  sources_checked: SourcesChecked;
+  sources_unavailable: SourcesUnavailable;
+  data_mode: DataMode2;
+}
+export interface SourcePreview {
+  title: Title3;
+  summary: Summary2;
+  url: Url3;
+  image_url?: ImageUrl;
+  published_at?: PublishedAt2;
+  company: Company1;
+  category: Category1;
+  provenance: Provenance;
 }

@@ -5,10 +5,12 @@
 M6 implementation: responsive discovery feed and reader, nine curated posts,
 private PDF/arXiv imports, generation controls with job progress, knowledge maps,
 cited chat, flashcards/quizzes, a manual NotebookLM source handoff and protected
-operations metrics. AI supports Ollama or UF NaviGator Gemma 4. Real model
-verification and browser acceptance remain pending; see [integration notes](docs/integration.md).
-The public feed remains curated. Private session data is memory-only; no
-database, Firebase login or deployment is implemented.
+operations metrics. Guest onboarding, an interest-ranked view, Google login
+integration (configuration required), a separate Upload page, and official RSS
+publisher previews are included. AI supports Ollama or UF NaviGator Gemma 4.
+Real model verification remains pending; see [integration notes](docs/integration.md).
+The main feed remains curated. Private session data is memory-only; no
+Firebase project or deployment has been configured.
 
 ## Start here
 
@@ -46,6 +48,11 @@ curl 'http://127.0.0.1:8000/api/feed?mode=timeless&limit=1&offset=0'
 ```
 
 Optional configuration: `.env.example` documents server environment variables (export them in your shell; no dotenv loader is installed). Frontend-only `VITE_API_BASE_URL` goes in `frontend/.env.local` if needed and is public. Never place secrets in `VITE_*`. Production builds require a configured API origin or same-origin `/api` routing; Vite's development proxy is not part of the static build.
+
+The new login page works in local guest mode without setup. To enable Google
+sign-in and cloud-synced interests, follow [Firebase setup and source policy](docs/auth-and-sources.md).
+The supplied publisher CSV is a candidate directory; only two separately
+verified official RSS feeds are live. No blanket scraping is enabled.
 
 Windows: use `py -m venv backend/.venv` and replace `backend/.venv/bin/python` with `backend/.venv/Scripts/python.exe`; Windows startup has not been verified here.
 
@@ -97,7 +104,8 @@ docs/          API semantics, architecture, deployment plan
 .github/       Foundation CI workflow
 ```
 
-React Flow, PyMuPDF and model providers are implemented. Firestore, Firebase
-Auth/Hosting and Cloud Run remain deferred. See [MILESTONES.md](MILESTONES.md)
+React Flow, PyMuPDF, model providers and client-side Firebase integration are
+implemented. Firestore/Auth setup, Firebase Hosting and Cloud Run remain deferred.
+See [MILESTONES.md](MILESTONES.md)
 for acceptance criteria and ownership. The repository is private; teammates
 need collaborator or organization access before cloning.

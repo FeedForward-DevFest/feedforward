@@ -195,6 +195,102 @@
         ]
       }
     },
+    "/api/source-catalog": {
+      "get": {
+        "summary": "IMPLEMENTED: SourceCatalogResponse",
+        "x-implemented": true,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceCatalogResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/source-previews": {
+      "get": {
+        "summary": "IMPLEMENTED: SourcePreviewResponse",
+        "x-implemented": true,
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcePreviewResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/topics/search": {
       "get": {
         "summary": "IMPLEMENTED: SearchResponse",
@@ -2247,6 +2343,46 @@
         "title": "Post",
         "type": "object"
       },
+      "PrioritySource": {
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Company",
+            "type": "string"
+          },
+          "content_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Content Url",
+            "type": "string"
+          },
+          "category": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "candidate_unverified",
+              "verified_rss"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "content_url",
+          "category",
+          "status"
+        ],
+        "title": "PrioritySource",
+        "type": "object"
+      },
       "Quiz": {
         "additionalProperties": false,
         "properties": {
@@ -2516,6 +2652,151 @@
         "title": "Section",
         "type": "object"
       },
+      "SourceCatalogResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PrioritySource"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "SourceCatalogResponse",
+        "type": "object"
+      },
+      "SourcePreview": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "format": "uri",
+                "maxLength": 2083,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Image Url"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Published At"
+          },
+          "company": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Company",
+            "type": "string"
+          },
+          "category": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "provenance": {
+            "const": "official_rss",
+            "title": "Provenance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "summary",
+          "url",
+          "company",
+          "category",
+          "provenance"
+        ],
+        "title": "SourcePreview",
+        "type": "object"
+      },
+      "SourcePreviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SourcePreview"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "sources_checked": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Sources Checked",
+            "type": "array"
+          },
+          "sources_unavailable": {
+            "items": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Sources Unavailable",
+            "type": "array"
+          },
+          "data_mode": {
+            "const": "live_rss",
+            "title": "Data Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "sources_checked",
+          "sources_unavailable",
+          "data_mode"
+        ],
+        "title": "SourcePreviewResponse",
+        "type": "object"
+      },
       "SourceReference": {
         "additionalProperties": false,
         "properties": {
@@ -2760,7 +3041,7 @@
       "adminBearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Server-only ADMIN_METRICS_TOKEN, minimum 32 characters. Deny by default; Firebase auth is not implemented."
+        "description": "Server-only ADMIN_METRICS_TOKEN, minimum 32 characters. Firebase Auth does not grant admin access."
       }
     }
   }
