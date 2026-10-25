@@ -7,6 +7,10 @@
 .discovery-card h3 { font-size: 23px; letter-spacing: -.7px; }
 .title-button { text-align: left; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
 .card-art { height: 165px; position: relative; overflow: hidden; background: #d7e9fb; }
+.card-image { width: 100%; height: 100%; display: block; object-fit: cover; }
+.card-art:has(.card-image) .art-topic, .card-art:has(.card-image) .art-number, .image-credit { color: white; text-shadow: 0 1px 4px #111; }
+.image-credit { position: absolute; right: 12px; bottom: 10px; z-index: 2; max-width: 68%; padding: 5px 8px; border-radius: 6px; background: #16302bc4; font-size: 10px; line-height: 1.2; text-align: right; text-decoration: none; }
+.image-credit:hover, .image-credit:focus-visible { text-decoration: underline; }
 .tone-1 .card-art { background: #e2e9ac; }
 .tone-2 .card-art { background: #f1cbbc; }
 .tone-3 .card-art { background: #ddd5ed; }

@@ -28,12 +28,14 @@ Invalid parameters return 422 with `ErrorResponse`: `{"error":{"code":"invalid_r
 
 | Route | Request | Success response | Target |
 | --- | --- | --- | --- |
-| GET /api/documents/{document_id}/related | document ID; owner session for private documents | RelatedResponse, 200; existing catalog URLs only | M6 |
+| GET /api/documents/{document_id}/related | document ID; owner session for private documents | RelatedResponse, 200; existing catalog URLs plus up to four keyword-matched public curated articles | M6 |
 | GET /api/admin/metrics | ADMIN_METRICS_TOKEN bearer token, minimum 32 characters | MetricsResponse, 200; 401 invalid/missing token; 503 unconfigured | M6 |
 
 Related resources are deduplicated HTTPS source-catalog links, not a live search.
-Private upload placeholder URLs are excluded. The UI copies these links and a
-study prompt for manual NotebookLM import. Metrics cover this process since
+Private upload placeholder URLs are excluded. Uploaded and imported documents
+retain source-only extracted keywords for related-reading ranking. The UI
+prepares a study brief with overview, keywords, caveats and source links for
+manual NotebookLM import. Metrics cover this process since
 startup; see docs/integration.md for precise counter and duration semantics.
 
 Search returns existing matching public content first, with no implicit retrieval/generation; generation is a separate explicit request. Normalize query whitespace/case and rank title/topic matches ahead of summary matches. Request generation creates a queued job; it does not block feed delivery. POST retries must use deduplication before inference is enabled. Contract changes for idempotency should be coordinated before M2 implementation.

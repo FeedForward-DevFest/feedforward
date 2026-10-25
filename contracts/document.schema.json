@@ -443,6 +443,16 @@
     },
     "generation": {
       "$ref": "#/$defs/GenerationMetadata"
+    },
+    "keywords": {
+      "items": {
+        "maxLength": 60,
+        "minLength": 2,
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Keywords",
+      "type": "array"
     }
   },
   "required": [

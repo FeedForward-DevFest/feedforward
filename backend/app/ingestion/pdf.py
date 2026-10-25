@@ -3,6 +3,7 @@ from datetime import date
 from hashlib import sha256
 import pymupdf
 from app.models.contracts import Document
+from app.ingestion.keywords import extract_keywords
 
 MAX_BYTES = 10 * 1024 * 1024
 
@@ -41,4 +42,5 @@ def normalize_pdf(data: bytes) -> Document:
             limitations=['Extracted text only; no generated summary, OCR, or verified publication metadata.'],
             source_references=[dict(source_id='source-pdf', title='Uploaded PDF',
                 url='https://example.invalid/private-upload', locator='Page headings identify original PDF pages')],
-            generation=dict(provider='manual', model=None, generated_at=None, is_fixture=False))
+            generation=dict(provider='manual', model=None, generated_at=None, is_fixture=False),
+            keywords=extract_keywords((pdf.metadata.get('title') or ''), sections))

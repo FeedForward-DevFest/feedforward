@@ -72,8 +72,10 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 - [x] Source-catalog bundle and manual NotebookLM handoff; exclude private upload placeholder links.
 - [x] Actual pipeline/request/model metrics, deny-by-default admin API and dashboard.
 - [x] UF NaviGator Gemma 4 provider adapter with explicit model provenance and contract regeneration.
+- [x] Automatically request beginner learning content after import; persist source-only keywords and suggest public curated related articles.
+- [x] Show credited publisher images/diagrams on curated feed cards and prepare a NotebookLM study brief for manual import.
 - [x] API integration tests, backend suite, contract/type checks and frontend build.
-- [ ] Run browser suites against local servers (server-launch approval declined in this session).
+- [ ] Run browser suites against local servers (Chrome launch aborted in this sandbox; direct browser preview checked images and brief).
 - [ ] Verify real Gemma generation/chat and live arXiv import (Toolkit credentials not supplied; user requested live verification remain pending).
 
 **Acceptance:** Complete user flow works without blocking failures in the test environment. **Verification:** 62 backend tests pass, including upload → generation → cited node chat → revision → metrics with simulated external inference; 17 contract checks, generated types and production build pass. Browser integration suite added but not run. No live model or arXiv acceptance claimed. See docs/integration.md.

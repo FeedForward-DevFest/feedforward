@@ -55,7 +55,11 @@ def test_upload_generate_read_chat_revision_metrics(monkeypatch):
         job = client.get('/api/jobs/' + response.json()['job_id']).json()
         assert job['state'] == 'succeeded'
         doc = job['result_id']
-        assert client.get(f'/api/documents/{doc}/related').json()['items'] == []
+        extracted = client.get(f'/api/documents/{doc}').json()
+        assert {'attention', 'transformer'} <= set(extracted['keywords'])
+        related = client.get(f'/api/documents/{doc}/related').json()['items']
+        assert any(r['url'] == 'https://arxiv.org/abs/1706.03762' for r in related)
+        assert all('example.invalid' not in r['url'] for r in related)
         response = client.post(f'/api/documents/{doc}/generate', headers=origin)
         job_id = response.json()['job_id']
         assert client.get('/api/jobs/' + job_id).json()['state'] == 'succeeded'
@@ -120,7 +124,8 @@ def test_related_catalog_and_private_placeholder_filter():
         doc = client.get('/api/documents/doc-attention').json()
         resources = client.get('/api/documents/doc-attention/related').json()['items']
         assert resources
-        assert {r['url'] for r in resources} <= {s['url'] for s in doc['source_references']}
+        assert {s['url'] for s in doc['source_references']} <= {r['url'] for r in resources}
+        assert all(r['url'].startswith('https://') for r in resources)
         assert client.get('/api/documents/missing/related').status_code == 404
 
 

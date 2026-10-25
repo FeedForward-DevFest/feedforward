@@ -181,6 +181,16 @@
         },
         "generation": {
           "$ref": "#/$defs/GenerationMetadata"
+        },
+        "keywords": {
+          "items": {
+            "maxLength": 60,
+            "minLength": 2,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Keywords",
+          "type": "array"
         }
       },
       "required": [
@@ -1586,6 +1596,35 @@
             }
           ],
           "title": "Url"
+        },
+        "credit": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credit"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
         }
       },
       "required": [

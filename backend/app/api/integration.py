@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app.api.ingestion import documents, optional_owner
+from app.ingestion.keywords import extract_keywords
 from app.models.contracts import MetricsResponse, RelatedResponse
 from app.observability.metrics import metrics
 
@@ -48,6 +49,28 @@ def related(document_id: str, request: Request, response: Response):
         items.append(dict(id='resource-' + sha256(url.encode()).hexdigest()[:20],
                           title=source.title, url=url, kind='article',
                           source='Document source catalog · ' + source.locator))
+    # Suggest only already-curated public posts. The private document's text and
+    # keywords never enter the shared feed or another session's result.
+    query_terms = set(doc.keywords or extract_keywords(doc.title, doc.sections))
+    ranked = []
+    for post in request.app.state.posts:
+        if post.document_id == doc.id:
+            continue
+        candidate = request.app.state.documents[post.document_id]
+        terms = set(candidate.keywords or extract_keywords(candidate.title, candidate.sections))
+        overlap = query_terms & terms
+        if overlap:
+            ranked.append((len(overlap), post, sorted(overlap)))
+    ranked.sort(key=lambda row: (-row[0], row[1].id))
+    for _, post, shared in ranked[:4]:
+        source = post.sources[0]
+        url = str(source.url)
+        if url in seen or not public_source_url(url):
+            continue
+        seen.add(url)
+        items.append(dict(id='resource-' + sha256(url.encode()).hexdigest()[:20],
+                          title=post.headline, url=url, kind='article',
+                          source='Suggested from shared keywords: ' + ', '.join(shared[:3])))
     return RelatedResponse(document_id=doc.id, items=items)
 
 

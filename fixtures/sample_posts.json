@@ -38,9 +38,11 @@
       "historical_caveat": "A 2025 sample report, not a current news item."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract blue overlapping circles representing connected ideas"
+      "kind": "image",
+      "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemma3_KeywordBlog_RD3_V01b_SocialShare.width-1300.png",
+      "alt": "Gemma 3 illustration from Google's announcement",
+      "credit": "Google",
+      "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/"
     },
     "document_id": "doc-gemma3",
     "generation": {
@@ -82,9 +84,11 @@
       "historical_caveat": "Historical research; reported comparisons are not current rankings."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Overlapping green circles representing attention relationships"
+      "kind": "image",
+      "url": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-21.png",
+      "alt": "Figure 1 from Attention Is All You Need showing the Transformer architecture",
+      "credit": "Vaswani et al. · arXiv Figure 1",
+      "source_url": "https://arxiv.org/html/1706.03762"
     },
     "document_id": "doc-attention",
     "generation": {
@@ -126,9 +130,11 @@
       "historical_caveat": "A molecular detection is evidence about chemistry, not evidence of life."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for space"
+      "kind": "image",
+      "url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2025/03/STScI-01JNH6R2GJGFNPBKD3Z4T0A8PB.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+      "alt": "NASA Webb imagery accompanying the report on carbon dioxide in exoplanet atmospheres",
+      "credit": "NASA, ESA, CSA, STScI",
+      "source_url": "https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/"
     },
     "document_id": "doc-webb-carbon",
     "generation": {
@@ -169,9 +175,11 @@
       "historical_caveat": "This is a planet candidate; the announcement requires confirmation."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for space"
+      "kind": "image",
+      "url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2025/06/STScI-01JVZ8RW8KKS1WV1YMXX68XMKH.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+      "alt": "Webb and VLT image of a possible planet near the star TWA 7",
+      "credit": "NASA, ESA, CSA, Anne-Marie Lagrange, Mahdi Zamani",
+      "source_url": "https://science.nasa.gov/asset/webb/twa-7-miri-vlt-image/"
     },
     "document_id": "doc-webb-candidate",
     "generation": {
@@ -213,9 +221,11 @@
       "historical_caveat": "Atmospheric models do not fully reproduce cloudy transitions."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for space"
+      "kind": "image",
+      "url": "https://spherex.caltech.edu/published/system/articles/images/100/larger/1-brown-dwarf-grid-16x9-1.png?1791486500",
+      "alt": "Collage of brown dwarfs observed by SPHEREx",
+      "credit": "Zafar Rustamkulov / NASA / JPL-Caltech",
+      "source_url": "https://spherex.caltech.edu/news/nasa-s-spherex-telescope-sees-menagerie-of-brown-dwarfs"
     },
     "document_id": "doc-brown-dwarfs",
     "generation": {
@@ -257,9 +267,11 @@
       "historical_caveat": "Finding ingredients associated with life does not demonstrate life."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for space"
+      "kind": "image",
+      "url": "https://spherex.caltech.edu/published/system/articles/images/98/larger/spherex-cygnus.png?1776278122",
+      "alt": "SPHEREx observation mapping interstellar ice in the Cygnus X region",
+      "credit": "NASA / JPL-Caltech / SPHEREx",
+      "source_url": "https://spherex.caltech.edu/news/interstellar-glaciers-nasa-s-spherex-maps-vast-galactic-ice-regions"
     },
     "document_id": "doc-galactic-ice",
     "generation": {
@@ -301,9 +313,11 @@
       "historical_caveat": "The date is the mission launch date, not a publication date. This overview describes mission goals."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for space"
+      "kind": "image",
+      "url": "https://www.ipac.caltech.edu/system/activities/images/80/page/spherex_NASA_APSv4.jpg?1565396348",
+      "alt": "SPHEREx telescope illustration on the Caltech IPAC mission page",
+      "credit": "NASA / JPL-Caltech / IPAC",
+      "source_url": "https://www.ipac.caltech.edu/future/project/spherex"
     },
     "document_id": "doc-spherex",
     "generation": {
@@ -344,9 +358,11 @@
       "historical_caveat": "The date is the discovery announcement. Not all mass comes directly from the Higgs field."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for physics"
+      "kind": "image",
+      "url": "https://home.cern/wp-content/uploads/2026/03/Artboard-1-100.jpg.webp",
+      "alt": "CERN illustration accompanying its Higgs boson explainer",
+      "credit": "CERN",
+      "source_url": "https://home.cern/science/physics/higgs-boson/"
     },
     "document_id": "doc-higgs",
     "generation": {
@@ -388,9 +404,11 @@
       "historical_caveat": "The source gives January 2025 as its launch month; January 1 is a month-only placeholder. Observations do not represent every ocean location."
     },
     "visual": {
-      "kind": "illustration",
-      "url": null,
-      "alt": "Abstract illustration for climate"
+      "kind": "image",
+      "url": "https://oceanacidification.noaa.gov/wp-content/uploads/2024/03/sarah-lee-QURU8IY-RaI-unsplash-1-scaled-1.webp",
+      "alt": "Ocean image accompanying NOAA's ocean acidification explainer",
+      "credit": "NOAA Ocean Acidification Program",
+      "source_url": "https://oceanacidification.noaa.gov/what-is-ocean-acidification/"
     },
     "document_id": "doc-ocean",
     "generation": {

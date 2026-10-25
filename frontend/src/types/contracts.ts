@@ -32,6 +32,8 @@ export type HistoricalCaveat = string | null;
 export type Kind = "illustration" | "image";
 export type Alt = string;
 export type Url1 = string | null;
+export type Credit = string | null;
+export type SourceUrl = string | null;
 export type DocumentId = string;
 export type Provider = "manual" | "ollama" | "gemini" | "navigator";
 export type Model = string | null;
@@ -94,6 +96,23 @@ export type SummaryVariants = Summary1[];
  * @minItems 1
  */
 export type SourceReferences4 = [SourceReference, ...SourceReference[]];
+/**
+ * @maxItems 12
+ */
+export type Keywords =
+  | []
+  | [string]
+  | [string, string]
+  | [string, string, string]
+  | [string, string, string, string]
+  | [string, string, string, string, string]
+  | [string, string, string, string, string, string]
+  | [string, string, string, string, string, string, string]
+  | [string, string, string, string, string, string, string, string]
+  | [string, string, string, string, string, string, string, string, string]
+  | [string, string, string, string, string, string, string, string, string, string]
+  | [string, string, string, string, string, string, string, string, string, string, string]
+  | [string, string, string, string, string, string, string, string, string, string, string, string];
 export type DocumentId1 = string;
 /**
  * @minItems 1
@@ -273,6 +292,8 @@ export interface Visual {
   kind: Kind;
   alt: Alt;
   url: Url1;
+  credit?: Credit;
+  source_url?: SourceUrl;
 }
 export interface GenerationMetadata {
   provider: Provider;
@@ -295,6 +316,7 @@ export interface Document {
   summary_variants: SummaryVariants;
   source_references: SourceReferences4;
   generation: GenerationMetadata;
+  keywords?: Keywords;
 }
 export interface Section {
   section_id: SectionId;

@@ -13,10 +13,11 @@ try {
   await page.getByRole('button', { name: 'Timeless', exact: true }).click();
   await page.getByRole('button', { name: 'Attention, without recurrence', exact: true }).click();
   const dive = page.getByRole('region', { name: 'NotebookLM deep dive' });
-  await dive.getByRole('button', { name: 'Copy source bundle' }).waitFor();
-  assert.match(await dive.getByLabel('Source bundle').inputValue(), /arxiv.org/);
+  await dive.getByRole('button', { name: 'Copy brief' }).waitFor();
+  assert.match(await dive.getByLabel('Prepared study brief').inputValue(), /arxiv.org/);
+  assert.match(await dive.getByLabel('Prepared study brief').inputValue(), /Easy overview:/);
   assert.equal(await dive.getByRole('link', { name: 'Open NotebookLM' }).getAttribute('href'), 'https://notebooklm.google.com/');
-  await dive.getByRole('button', { name: 'Copy source bundle' }).click();
+  await dive.getByRole('button', { name: 'Copy brief' }).click();
   await dive.getByRole('status').waitFor();
   await page.getByRole('navigation', { name: 'Concepts' }).getByRole('button', { name: 'Attention mechanism' }).click();
   await page.getByRole('button', { name: 'Reveal answer', exact: true }).click();
@@ -29,7 +30,9 @@ try {
   await page.getByRole('heading', { name: 'Uploaded PDF', exact: true }).waitFor();
   const privateId = new URLSearchParams(new URL(page.url()).hash.slice(1)).get('document');
   assert.ok(privateId);
-  await page.getByText('This document has no public source links to export.', { exact: false }).waitFor();
+  const privateBrief = page.getByRole('region', { name: 'NotebookLM deep dive' }).getByLabel('Prepared study brief');
+  await privateBrief.waitFor();
+  assert.match(await privateBrief.inputValue(), /upload the same PDF to NotebookLM manually/);
   await page.getByRole('button', { name: 'Generate learning content', exact: true }).click();
   await page.getByRole('alert').filter({ hasText: 'Learning content generation failed' }).waitFor();
   const chat = page.getByRole('region', { name: 'Document questions' });

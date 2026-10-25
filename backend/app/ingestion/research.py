@@ -6,6 +6,7 @@ import httpx
 from datetime import date
 from hashlib import sha256
 from app.models.contracts import Document
+from app.ingestion.keywords import extract_keywords
 
 def retrieve(topic):
     host = 'export.arxiv.org'
@@ -37,4 +38,5 @@ def retrieve(topic):
         visibility='private', sections=[dict(section_id='abstract', heading='Abstract', text=abstract, source_references=['arxiv'])],
         key_findings=[], important_numbers=[], summary_variants=[], limitations=['Metadata and abstract only; external text is untrusted. No model generation.'],
         source_references=[dict(source_id='arxiv', title=title, url=url, locator='arXiv metadata abstract')],
-        generation=dict(provider='manual', model=None, generated_at=None, is_fixture=False))
+        generation=dict(provider='manual', model=None, generated_at=None, is_fixture=False),
+        keywords=extract_keywords(title, [{'text': abstract}]))

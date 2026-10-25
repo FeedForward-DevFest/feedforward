@@ -32,6 +32,8 @@ class Visual(Contract):
     kind: Literal["illustration", "image"]
     alt: Text
     url: HttpUrl | None
+    credit: Text | None = None
+    source_url: HttpUrl | None = None
 
 class LearningContent(Contract):
     objectives: list[Text] = Field(min_length=1)
@@ -111,6 +113,7 @@ class Document(Contract):
     summary_variants: list[Summary]
     source_references: list[SourceReference] = Field(min_length=1)
     generation: GenerationMetadata
+    keywords: list[Annotated[str, Field(min_length=2, max_length=60)]] = Field(default_factory=list, max_length=12)
     @model_validator(mode="after")
     def references(self):
         refs = [ref for part in [*self.sections, *self.key_findings, *self.important_numbers, *self.summary_variants] for ref in part.source_references]

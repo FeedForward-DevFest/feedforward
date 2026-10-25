@@ -1,22 +1,29 @@
 # M6 integration and operations
 
-The home page now imports a private PDF or an arXiv metadata/abstract record.
-It polls the owner-scoped job and opens the resulting document. The reader can
-generate an overview, concept map, flashcards and quiz at a chosen level, then
-reload all learning components. Failed jobs display safe error messages; an
-interrupted poll can reconnect using **Check progress**. A missing model leaves
-the source text and editorial learning examples usable.
+The home page imports a private PDF or an arXiv metadata/abstract record,
+extracts source-only keywords, and automatically requests a beginner overview
+and learning activities after extraction. The reader can regenerate at another
+level. If the model is unavailable, extraction still opens the document and the
+reader offers a retry; no generated summary is claimed. The source-only terms
+are stored on the owner-scoped document for related-reading suggestions.
+Private uploads never enter the public feed. Failed jobs display safe errors;
+an interrupted poll can reconnect using **Check progress**.
+
+The nine curated feed posts now show images or diagrams from their original
+publisher pages, with image credit links. They remain curated snapshots, not
+live image scraping. If a remote image is unavailable, its card remains usable.
 
 ## NotebookLM handoff
 
-`GET /api/documents/{document_id}/related` exports deduplicated HTTPS URLs from
-that document's existing source catalog, with ownership checked first. It does
-not discover new papers or claim a fresh network validation. Private upload
-placeholder URLs, local addresses and credential-bearing URLs are excluded.
-The reader offers a copyable source bundle, a study prompt, import instructions
-and a link to NotebookLM. No notebook is automatically created and no document
-is automatically sent to Google. Upload the original PDF manually when the
-source bundle contains no public links.
+`GET /api/documents/{document_id}/related` returns deduplicated HTTPS URLs from
+the document source catalog and up to four public curated articles sharing
+keywords, with ownership checked first. It does not discover new papers or
+claim a fresh network validation. Private upload placeholder URLs, local
+addresses and credential-bearing URLs are excluded. The reader prepares a
+copyable/downloadable study brief with the easy overview, keywords, caveats,
+original article link and suggested prompt. Add that brief as a NotebookLM text
+source and add the article URL (or original PDF) as a second source. NotebookLM
+does not receive content automatically; no notebook is created via API.
 
 ## UF NaviGator Gemma 4
 
