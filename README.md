@@ -8,6 +8,8 @@ cited chat, flashcards/quizzes, a manual NotebookLM source handoff and protected
 operations metrics. Guest onboarding, an interest-ranked view, Google login
 integration (configuration required), a separate Upload page, and official RSS
 publisher previews are included. AI supports Ollama or UF NaviGator Gemma 4.
+Each of the nine curated articles also has a manually sourced deeper explanation
+and a four-stage teaching diagram; these are not generated for private uploads.
 Real model verification remains pending; see [integration notes](docs/integration.md).
 The main feed remains curated. Private session data is memory-only; no
 Firebase project or deployment has been configured.

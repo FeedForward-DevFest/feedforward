@@ -9,6 +9,7 @@
   "scripts": {
     "test:integration": "node tests/integration.mjs",
     "test:learning": "node tests/learning.mjs",
+    "test:editorial": "node tests/editorial-guides.mjs",
     "test:map": "node tests/knowledge-map.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",

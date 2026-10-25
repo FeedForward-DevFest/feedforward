@@ -77,6 +77,7 @@ Allowed statuses: TODO, IN_PROGRESS, BLOCKED, DONE. Mark DONE only after verifyi
 - [x] Add dedicated Upload, Sources, Login, Settings and two-step interest onboarding; local guest mode and an interest-ranked curated view.
 - [x] Add optional Firebase Google/anonymous authentication and owner-only Firestore profile rules; live cloud setup awaits a team Firebase project.
 - [x] Import the supplied 166-source CSV as an unverified candidate directory; preview only two separately checked official RSS publishers with original links and images when available.
+- [x] Give each of the nine curated public articles a more detailed source-linked editorial explanation and one responsive, accessible concept-flow diagram; preserve the separate generated knowledge map.
 - [x] API integration tests, backend suite, contract/type checks and frontend build.
 - [x] Run browser suites against local servers (map, learning and integration passed with system Chrome and isolated localhost servers).
 - [ ] Verify real Gemma generation/chat and live arXiv import (Toolkit credentials not supplied; user requested live verification remain pending).

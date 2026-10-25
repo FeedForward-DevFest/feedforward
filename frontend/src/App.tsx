@@ -11,6 +11,7 @@ import AdminMetrics from './components/AdminMetrics';
 import Login from './components/Login';
 import Interests from './components/Interests';
 import SourceDiscovery from './components/SourceDiscovery';
+import EditorialGuide from './components/EditorialGuide';
 import { enterGoogle, enterGuest, leaveAccount, loadInterests, saveInterests, watchIdentity, type Identity, type Interests as InterestProfile } from './services/identity';
 
 type FeedState = { status: "loading" } | { status: "error" } | { status: "ready"; feed: FeedResponse };
@@ -100,6 +101,7 @@ export default function App() {
           {!!reader.document.keywords?.length && <p className="reader-keywords"><strong>Paper keywords:</strong> {reader.document.keywords.join(' · ')}</p>}
           {reader.document.visibility === 'private' && reader.document.summary_variants.length === 0 && <p role="status" className="notice">Your source text is ready, but an easy overview is not available yet. Use “Generate learning content” below to retry with the configured AI provider.</p>}
           {reader.document.summary_variants.map(summary => <section className="reader-section" key={summary.level}><h2>{summary.level} overview</h2><p>{summary.tldr}</p><h3>The problem</h3><p>{summary.problem}</p><h3>How it works</h3><p>{summary.methodology}</p><h3>Contributions</h3><ul>{summary.contributions.map(c => <li key={c}>{c}</li>)}</ul><h3>Key terms</h3><dl>{summary.terminology.map(t => <div key={t.term}><dt><strong>{t.term}</strong></dt><dd>{t.definition}</dd></div>)}</dl>{summary.datasets_and_benchmarks.length > 0 && <><h3>Datasets and benchmarks</h3><ul>{summary.datasets_and_benchmarks.map(b => <li key={b}>{b}</li>)}</ul></>}<h3>Limitations</h3><ul>{summary.limitations.map(l => <li key={l}>{l}</li>)}</ul><h3>Why it matters</h3><p>{summary.why_it_matters}</p></section>)}
+          <EditorialGuide document={reader.document}/>
           {reader.document.sections.map(section => <section className="reader-section" key={section.section_id}><h2>{section.heading}</h2><p>{section.text}</p><div className="citations">{section.source_references.map(id => <a key={id} href={"#source-" + id} onClick={e => { e.preventDefault(); document.getElementById("source-" + id)?.scrollIntoView({ behavior: "smooth" }); }}>Source ↗</a>)}</div></section>)}
           {!!reader.document.key_findings.length && <section className="reader-section"><h2>Key findings</h2><ul>{reader.document.key_findings.map(f => <li key={f.statement}>{f.statement}</li>)}</ul></section>}
           <Processing key={'processing-'+reader.document.id} documentId={reader.document.id} onComplete={() => setReaderAttempt(n => n + 1)}/>
