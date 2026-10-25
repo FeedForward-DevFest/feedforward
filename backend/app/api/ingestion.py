@@ -7,6 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response
 from itsdangerous import URLSafeTimedSerializer, BadSignature
 from app.ingestion.pdf import MAX_BYTES, normalize_pdf
 from app.models.contracts import Job
+from app.observability.metrics import metrics
 
 router = APIRouter()
 signer = URLSafeTimedSerializer(secrets.token_hex(32))
@@ -27,7 +28,8 @@ def optional_owner(request):
         return None
 
 def origin_check(request):
-    allowed = {'http://localhost:5173', 'http://127.0.0.1:5173', str(request.base_url).rstrip('/')}
+    allowed = {s.strip() for s in os.getenv('CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',') if s.strip()}
+    allowed.add(str(request.base_url).rstrip('/'))
     if request.headers.get('origin') not in allowed:
         raise HTTPException(403)
 
@@ -35,11 +37,14 @@ def origin_check(request):
 def session(request: Request, response: Response):
     origin_check(request)
     token = signer.dumps(optional_owner(request) or secrets.token_hex(32))
-    response.set_cookie('ff_session', token, httponly=True, secure=True, samesite='strict', max_age=86400)
+    # Local Vite proxy uses HTTP; all non-loopback deployments require HTTPS cookies.
+    local_http = request.url.scheme == 'http' and request.url.hostname in {'localhost', '127.0.0.1', '::1'}
+    response.set_cookie('ff_session', token, httponly=True, secure=not local_http, samesite='strict', max_age=86400)
     response.headers['Cache-Control'] = 'no-store'
     return {'expires_in': 86400}
 
 def process(key, data):
+    metrics.increment('processing_jobs')
     entry = jobs[key]
     job = entry['job']
     job.state, job.stage, job.started_at = 'running', 'extraction', datetime.now(timezone.utc)
@@ -48,12 +53,14 @@ def process(key, data):
             from app.ingestion.research import retrieve
             job.stage = 'retrieval'
             doc = retrieve(data)
+            metrics.increment('sources_fetched')
         else:
             doc = normalize_pdf(data)
         job.stage = 'validation'
         documents[(entry['owner'], doc.id)] = doc
         job.result_id, job.state, job.stage = doc.id, 'succeeded', 'complete'
     except ValueError as exc:
+        metrics.increment('validation_failures')
         from app.models.contracts import ErrorDetail
         job.state, job.stage = 'failed', 'failed'
         known = {'pdf_too_large', 'invalid_pdf', 'encrypted_pdf', 'page_limit', 'text_limit', 'scanned_or_empty_pdf', 'unsafe_source', 'source_too_large', 'invalid_source', 'paper_not_found'}
@@ -63,8 +70,12 @@ def process(key, data):
         job.state, job.stage = 'failed', 'failed'
         job.error = ErrorDetail(code='processing_failed', message='PDF processing failed.')
     job.completed_at = datetime.now(timezone.utc)
+    metrics.increment('succeeded_jobs' if job.state == 'succeeded' else 'failed_jobs')
+    if job.state == 'succeeded':
+        metrics.increment('documents_processed')
 
 def process_generation(key, document, level):
+    metrics.increment('processing_jobs')
     entry = jobs[key]
     job = entry['job']
     job.state, job.stage, job.started_at = 'running', 'generation', datetime.now(timezone.utc)
@@ -76,15 +87,20 @@ def process_generation(key, document, level):
         artifacts[(entry['owner'], document.id)] = {'graph': graph, 'flashcards': cards, 'quiz': quiz, 'evidence': evidence}
         job.result_id, job.state, job.stage = document.id, 'succeeded', 'complete'
     except (RuntimeError, ValueError) as exc:
+        if isinstance(exc, ValueError):
+            metrics.increment('validation_failures')
         from app.models.contracts import ErrorDetail
         job.state, job.stage = 'failed', 'failed'
-        code = str(exc) if str(exc) in {'ollama_generation_failed', 'source_size_invalid', 'unknown_source_reference'} else 'generation_invalid'
+        code = str(exc) if str(exc) in {'ollama_generation_failed', 'navigator_generation_failed', 'navigator_not_configured', 'source_size_invalid', 'unknown_source_reference'} else 'generation_invalid'
         job.error = ErrorDetail(code=code, message='Learning content generation failed validation or the configured model was unavailable.')
     except Exception:
         from app.models.contracts import ErrorDetail
         job.state, job.stage = 'failed', 'failed'
         job.error = ErrorDetail(code='generation_failed', message='Learning content generation failed.')
     job.completed_at = datetime.now(timezone.utc)
+    metrics.increment('succeeded_jobs' if job.state == 'succeeded' else 'failed_jobs')
+    if job.state == 'succeeded':
+        metrics.increment('documents_processed')
 
 @router.post('/api/documents/upload', response_model=Job, status_code=202)
 async def upload(request: Request, tasks: BackgroundTasks):
@@ -165,8 +181,9 @@ def generate_document(document_id: str, request: Request, tasks: BackgroundTasks
     if document is None or (document.visibility == 'private' and (user, document_id) not in documents):
         raise HTTPException(404)
     from app.ai.generation import PROMPT_VERSION, source_version
-    model = os.getenv('OLLAMA_MODEL', 'gemma3:1b')
-    key = sha256(f'{user}:{document_id}:{source_version(document)}:{model}:{PROMPT_VERSION}:{level}'.encode()).hexdigest()
+    from app.ai.provider import get_provider
+    provider = get_provider()
+    key = sha256(f'{user}:{document_id}:{source_version(document)}:{provider.name}:{provider.model}:{PROMPT_VERSION}:{level}'.encode()).hexdigest()
     if key in jobs and jobs[key]['job'].state != 'failed':
         return jobs[key]['job']
     if len(jobs) >= 100 or sum(e['owner'] == user for e in jobs.values()) >= 10:

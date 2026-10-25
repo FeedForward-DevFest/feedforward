@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from app.api.ingestion import artifacts, documents, owner, origin_check
 from app.ai.chat import answer_question
 from app.models.contracts import ChatRequest, ChatResponse, Graph
+from app.observability.metrics import metrics
 
 router = APIRouter()
 slots = BoundedSemaphore(2)
@@ -44,6 +45,7 @@ def chat(body: ChatRequest, request: Request, response: Response):
     except RuntimeError:
         raise HTTPException(503) from None
     except ValueError:
+        metrics.increment('validation_failures')
         raise HTTPException(502) from None
     finally:
         slots.release()

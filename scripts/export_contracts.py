@@ -59,7 +59,9 @@ route("/api/documents/upload", "post", c.Job, status="202", auth="session", body
 route("/api/documents/{document_id}/generate", "post", c.Job, status="202", auth="session",
       parameters=[param("document_id", identifier, "path", True), param("level", {"type":"string", "enum":["beginner","intermediate","advanced"], "default":"beginner"})])
 route("/api/chat", "post", c.ChatResponse, implemented=True, body=json_body(c.ChatRequest), auth="session")
-route("/api/admin/metrics", "get", c.MetricsResponse, auth="adminBearer")
+route("/api/admin/metrics", "get", c.MetricsResponse, implemented=True, auth="adminBearer")
+paths['/api/documents/{document_id}/related']['get']['x-implemented'] = True
+paths['/api/documents/{document_id}/related']['get']['summary'] = 'IMPLEMENTED: RelatedResponse'
 for implemented_path in ['/api/topics/search', '/api/topics/generate', '/api/jobs/{job_id}', '/api/documents/upload', '/api/documents/{document_id}/generate', '/api/documents/{document_id}/graph', '/api/documents/{document_id}/flashcards', '/api/documents/{document_id}/quiz']:
     for operation in paths[implemented_path].values():
         operation['x-implemented'] = True
@@ -71,7 +73,7 @@ for path, methods in paths.items():
     if path == "/api/documents/upload":
         for code in ["413", "415", "422"]:
             methods["post"]["responses"][code] = {"description":"Upload rejected", "content":{"application/json":{"schema":ref(c.ErrorResponse)}}}
-outputs["openapi.planned.json"] = {"openapi":"3.1.0", "info":{"title":"FeedForward v1 contracts (includes unimplemented routes)", "version":"0.1.0", "description":"Design contract only. Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."}, "paths": paths, "components":{"schemas":replace_refs(bundle["$defs"]), "securitySchemes":{"session":{"type":"apiKey", "in":"cookie", "name":"ff_session", "description":"Future server-issued, signed HttpOnly session; not implemented in M0."},"adminBearer":{"type":"http", "scheme":"bearer", "description":"Future verified Firebase ID token with admin custom claim. Deny by default."}}}}
+outputs["openapi.planned.json"] = {"openapi":"3.1.0", "info":{"title":"FeedForward v1 contracts", "version":"0.1.0", "description":"Runtime /openapi.json lists implemented endpoints. See docs/api.md for authorization, validation, and job semantics."}, "paths": paths, "components":{"schemas":replace_refs(bundle["$defs"]), "securitySchemes":{"session":{"type":"apiKey", "in":"cookie", "name":"ff_session", "description":"Server-issued signed HttpOnly session; private data is process-local."},"adminBearer":{"type":"http", "scheme":"bearer", "description":"Server-only ADMIN_METRICS_TOKEN, minimum 32 characters. Deny by default; Firebase auth is not implemented."}}}}
 for name, data in outputs.items():
     path = ROOT / "contracts" / name
     content = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

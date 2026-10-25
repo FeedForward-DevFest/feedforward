@@ -12,7 +12,7 @@ export function validGraph(value: unknown, document: Document): value is Graph {
   if (!value || typeof value !== 'object') return false;
   const g = value as Graph;
   if (g.document_id !== document.id || !Array.isArray(g.nodes) || !g.nodes.length || g.nodes.length > 100 || !Array.isArray(g.edges) || g.edges.length > 300 || !g.generation || !Array.isArray(g.source_references)) return false;
-  if (!['manual', 'ollama', 'gemini'].includes(g.generation.provider) || typeof g.generation.is_fixture !== 'boolean' || (g.generation.provider !== 'manual' && typeof g.generation.model !== 'string')) return false;
+  if (!['manual', 'ollama', 'gemini', 'navigator'].includes(g.generation.provider) || typeof g.generation.is_fixture !== 'boolean' || (g.generation.provider !== 'manual' && typeof g.generation.model !== 'string')) return false;
   const ids = new Set(g.nodes.map(n => n?.node_id));
   const sources = new Set(document.source_references.map(s => s.source_id));
   const refs = (r: unknown) => Array.isArray(r) && r.length > 0 && r.every(id => sources.has(id));

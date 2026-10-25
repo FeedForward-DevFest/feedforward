@@ -63,9 +63,9 @@ def test_invalid_feed_parameters(client, query):
 
 def test_future_routes_are_not_advertised(client):
     paths = client.get('/openapi.json').json()['paths']
-    assert set(paths) == {'/health', '/api/health', '/api/feed', '/api/documents/{document_id}', '/api/session', '/api/jobs/{job_id}', '/api/documents/upload', '/api/topics/search', '/api/topics/generate', '/api/documents/{document_id}/generate', '/api/documents/{document_id}/graph', '/api/documents/{document_id}/flashcards', '/api/documents/{document_id}/quiz', '/api/chat'}
+    assert set(paths) == {'/health', '/api/health', '/api/feed', '/api/documents/{document_id}', '/api/session', '/api/jobs/{job_id}', '/api/documents/upload', '/api/topics/search', '/api/topics/generate', '/api/documents/{document_id}/generate', '/api/documents/{document_id}/graph', '/api/documents/{document_id}/flashcards', '/api/documents/{document_id}/quiz', '/api/chat', '/api/documents/{document_id}/related', '/api/admin/metrics'}
     assert paths['/api/feed']['get']['responses']['422']['content']['application/json']['schema']['$ref'].endswith('/ErrorResponse')
-    for path in ['/api/admin/metrics', '/api/documents/missing', '/api/jobs/job-example']:
+    for path in ['/api/documents/missing', '/api/jobs/job-example']:
         response = client.get(path)
         assert response.status_code == 404
         validate_schema('error', response.json())
@@ -162,7 +162,7 @@ def test_planned_openapi_references_and_scope():
             for v in value: walk(v)
     walk(spec)
     assert spec['paths']['/api/admin/metrics']['get']['security'] == [{'adminBearer':[]}]
-    assert sum(op['x-implemented'] for methods in spec['paths'].values() for op in methods.values()) == 13
+    assert sum(op['x-implemented'] for methods in spec['paths'].values() for op in methods.values()) == 15
 
 def test_every_feed_post_opens_public_reader(client):
     assert len(load_posts()) >= 9

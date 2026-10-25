@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from app.ai.provider import OllamaProvider, Provider
+from app.ai.provider import get_provider, Provider
 from app.models.contracts import Document, Flashcard, Flashcards, Graph, Node, Edge, Quiz, QuizQuestion, Summary, Term
 
 PROMPT_VERSION = 'm3-v1'
@@ -86,7 +86,7 @@ def source_version(document: Document) -> str:
     return sha256(material.encode()).hexdigest()
 
 def generate_learning(document: Document, level: str, provider: Provider | None = None):
-    provider = provider or OllamaProvider()
+    provider = provider or get_provider()
     key = sha256(f'{document.id}:{source_version(document)}:{provider.name}:{provider.model}:{PROMPT_VERSION}:{level}'.encode()).hexdigest()
     if key in cache:
         return cache[key]
