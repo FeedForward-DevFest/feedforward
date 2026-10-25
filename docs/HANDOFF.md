@@ -1,6 +1,6 @@
 # FeedForward handoff — 24 Oct 2026
 
-**Current milestone/status:** M6 experience and publisher discovery extension is implemented and locally verified. Live Firebase/Google login, Firestore sync, real Gemma inference and arXiv acceptance remain pending. Feature commit SHA: _record after commit_.
+**Current milestone/status:** M6 experience and publisher discovery extension is implemented and locally verified. Live Firebase/Google login, Firestore sync, real Gemma inference and arXiv acceptance remain pending. Feature commit SHA: `c58a7b7`.
 
 **Completed:** Preserved the nine-post curated feed and existing PDF/reader/learning flow. Added polished Login, two-step Interests, Settings, dedicated Upload and Sources pages; local guest mode; optional Firebase Google/anonymous auth and owner-only Firestore rules; interest ranking of curated posts. Imported the supplied 166-source CSV as an unverified publisher directory. Two separately checked official RSS feeds (Google Research and Cloudflare) provide live, source-linked previews with publisher images when available. No blanket scraping or private upload exposure.
 
